@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Habla in 60 days</title>
+<meta name="claude:search" content="A 60-day Spanish speaking and listening trainer built around a daily two-hour session. Each day has goals: spaced-repetition review, shadowing, speaking drills, an audio quiz and dictation, dialogue role-play, timed spoken answers and immersion minutes. The next day unlocks only when they are met. Cobalt and marigold tile-inspired look with a 60-day plan grid, phrasebook and progress backup; works offline with the device's speech voices.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d3c9e">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1230);--ink:light-dark(#0f1838,#eef1fb);--mut:light-dark(#566089,#a9b2d8);--pan:light-dark(#eef2ff,#141f4a);--line:light-dark(#d6ddf3,#28366c);--hero:light-dark(#1d3c9e,#132a78);--co:light-dark(#1d3c9e,#4766d6);--co2:light-dark(#2448b8,#8aa3ff);--sun:#f4b41a;--bad:#d2452b;--mid:light-dark(#8a5d00,#f4b41a);--tipbg:light-dark(#fff4d6,#2a2a2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{line-height:1.08;margin:0}
+h3{font-size:19px;font-weight:600;margin-bottom:4px}
+p{margin:6px 0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:8px 14px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button svg{width:18px;height:18px;flex:none}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;width:100%}
+label{display:block;font-weight:500;margin:12px 0 6px}
+.wrap{max-width:780px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--hero);color:#fff;position:relative;overflow:hidden;padding:calc(22px + env(safe-area-inset-top,0px)) 0 30px}
+.hero .wrap{position:relative}
+.tile{position:absolute;right:0;top:0;height:100%;width:min(52%,360px);pointer-events:none;-webkit-mask-image:linear-gradient(to left,#000 30%,transparent);mask-image:linear-gradient(to left,#000 30%,transparent)}
+.kick{font-size:14px;font-weight:500;color:var(--mut)}
+@media(max-width:640px){.tile{width:38%;opacity:.6}}
+.hero .kick,.bhead .kick{color:rgba(255,255,255,.8)}
+.hero h1{font-size:clamp(32px,7.2vw,50px);font-weight:800;margin:8px 0 14px;max-width:15ch}
+.hero.slim h1{max-width:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:rgba(255,255,255,.15);border-radius:999px;padding:4px 12px;font-size:15px}
+.hrow{display:flex;align-items:center;gap:18px;margin:22px 0 4px}
+.ring{width:96px;height:96px;flex:none}
+.hstat{font-size:16px;opacity:.95}.hstat b{font-size:22px;font-weight:700}
+.go{margin-top:18px;width:100%;max-width:440px;min-height:54px;font-size:17px;border-radius:14px}
+.acc{background:var(--sun);border-color:var(--sun);color:#1a1300;font-weight:600}
+.pri{background:var(--co);border-color:var(--co);color:#fff;font-weight:600}
+.danger{background:var(--bad);border-color:var(--bad);color:#fff;font-weight:600}
+.ghost{background:transparent;border-color:transparent;color:inherit;padding-left:0}
+.ghostw{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.hnote{margin:16px 0 0;font-weight:500;max-width:46ch}
+.lede{font-size:18px;max-width:50ch;opacity:.95}
+.banner{background:var(--tipbg);border-radius:14px;padding:12px 14px;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.sec{font-size:22px;font-weight:700;margin:30px 0 4px}
+.goal{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:14px 2px}
+.goal:disabled{opacity:.5}
+.dot{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:#fff}
+.goal.ok .dot{background:var(--co);border-color:var(--co)}
+.goal.next .dot{border:3px solid var(--sun)}
+.gt b{display:block;font-weight:600}
+.gt small,.note{color:var(--mut);font-size:14px;line-height:1.4;display:block}
+.gm{color:var(--mut);font-size:14px;white-space:nowrap}
+.tip{background:var(--tipbg);border-radius:16px;padding:16px 18px;margin:22px 0}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}
+.xp{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:10px}
+.xp button{justify-content:flex-start;text-align:left}
+</style>
+<div id="app"><div class="hero"><div class="wrap"><h1>Habla in 60 days</h1><p class="lede">This app needs a full web browser. If you can read this message, the viewer you used doesn’t run apps. Open the file with Chrome instead: in your Files app, tap the file’s menu, choose Open with, then Chrome.</p></div></div></div>
+
+<style>
+.bhead{background:var(--hero);color:#fff;padding:calc(8px + env(safe-area-inset-top,0px)) 0 20px}
+.bhead h2{font-size:clamp(28px,6vw,38px);font-weight:800;margin-top:2px}
+.bhead .ghost{color:#fff;margin-left:-4px}
+.bbody{padding-top:14px;padding-bottom:30px}
+.lead{font-size:17px}
+.card{background:var(--pan);border-radius:18px;padding:16px 18px;margin:12px 0}
+.card.done{opacity:.7}
+.es{font-size:22px;font-weight:600;line-height:1.25}
+.es.s{font-size:18px}
+.big .es{font-size:clamp(26px,6vw,34px)}
+.en{color:var(--mut);margin-top:4px}
+.big .en{font-size:21px;color:var(--ink)}
+.en.big2{font-size:20px;color:var(--ink)}
+.mt{margin-top:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.row.c{justify-content:center}
+.wide{flex:1 1 200px}
+.sm{min-height:40px;padding:6px 12px;font-size:15px}
+.icon{width:40px;padding:0;flex:none}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;background:var(--sun)}
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:4px 12px;font-size:14px;background:var(--pan);color:var(--mut)}
+.pill.ok{background:var(--co);color:#fff}
+.pill svg{width:14px;height:14px}
+.bhead .pill.ok{background:var(--sun);color:#1a1300}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{text-align:left;justify-content:flex-start;min-height:52px}
+.opt:disabled{opacity:1}
+.opt.right{background:var(--co);border-color:var(--co);color:#fff}
+.opt.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.score{font-size:56px;font-weight:800;line-height:1;margin:10px 0}
+.center{text-align:center}
+.tmr{font-size:58px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;margin:16px 0 2px}
+.sq{width:44px;padding:0}
+.sq.cur{border:2px solid var(--sun)}
+.sq.ok{background:var(--co);border-color:var(--co);color:#fff}
+.hint{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.hint small{color:var(--mut);display:block;font-size:14px}
+.heard{font-weight:600;margin-top:10px}
+.heard.good{color:var(--co2)}.heard.mid{color:var(--mid)}.heard.low{color:var(--bad)}
+.chat{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.bub{background:var(--pan);border-radius:16px;padding:10px 14px;max-width:88%}
+.bub.me{align-self:flex-end;background:color-mix(in srgb,var(--co2) 18%,var(--bg))}
+.bub.on{outline:2px solid var(--sun)}
+.bub b{font-size:13px;color:var(--mut);font-weight:600}
+.ln{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;padding:8px 6px;border-radius:10px}
+.ln.on{background:color-mix(in srgb,var(--sun) 28%,transparent)}
+.ln b{color:var(--mut)}
+.blur{color:var(--mut);letter-spacing:2px}
+.pick{width:100%;justify-content:space-between;text-align:left;margin-top:8px;min-height:60px}
+.pick small{display:block;color:var(--mut);font-size:14px}
+.pick.ok{border-color:var(--co)}
+.ctr{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.big3{font-size:34px;font-weight:700;white-space:nowrap}
+.snd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.snd.ok b::after{content:" ✓";color:var(--co2)}
+textarea{resize:vertical}
+.micb{background:var(--co);border-color:var(--co);color:#fff;font-weight:600;min-height:52px;border-radius:999px;padding:8px 20px}
+.micb svg{width:22px;height:22px}
+.micb.on{background:var(--bad);border-color:var(--bad);animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(210,69,43,.55)}100%{box-shadow:0 0 0 16px rgba(210,69,43,0)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.btn svg{width:18px;height:18px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.dict{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:8px}
+.warn{background:color-mix(in srgb,var(--bad) 14%,var(--bg));border-radius:12px;padding:10px 14px;margin:12px 0}
+</style>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.stat b{display:block;font-size:30px;font-weight:800;line-height:1.1}
+.stat span{font-size:14px;opacity:.85}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:26px 0 8px}
+.wh h3{margin:0}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.dt{min-height:76px;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;padding:8px 10px;background:var(--pan);border:2px solid transparent;gap:2px}
+.dt b{font-size:18px}
+.dt small{font-size:13px;color:var(--mut);line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dt.ok{background:var(--co);color:#fff}.dt.ok small{color:rgba(255,255,255,.82)}
+.dt.cur{border-color:var(--sun)}
+.dt.skip{background:transparent;border:2px dashed var(--line)}
+.wk .dt{min-height:56px;padding:6px 8px}
+.wk .dt small{display:none}
+.pg{font-size:clamp(30px,6vw,42px);font-weight:800;margin:26px 0 14px}
+.dh{font-size:16px;margin:22px 0 4px;color:var(--mut);font-weight:600}
+.method li{margin:6px 0}
+#nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding:4px max(8px,env(safe-area-inset-left,0px)) calc(4px + env(safe-area-inset-bottom,0px));z-index:5}
+#nav button{border:0;background:none;font-size:13px;font-weight:500;color:var(--mut);flex-direction:column;gap:1px;padding:4px;min-height:52px}
+#nav button[aria-current=page]{color:var(--co2);font-weight:700}
+#nav svg{width:24px;height:24px}
+#modal{position:fixed;inset:0;background:rgba(6,12,36,.62);display:grid;place-items:center;padding:16px;z-index:20}
+#modal[hidden],#toast[hidden],#nav[hidden]{display:none}
+.sheet{background:var(--bg);color:var(--ink);border-radius:22px;padding:24px;max-width:430px;width:100%}
+.sheet h2{font-size:34px;font-weight:800;margin:6px 0 8px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:30;font-size:15px;max-width:calc(100% - 32px);text-align:center}
+</style>
+<nav id="nav" aria-label="Sections" hidden>
+<button data-a="tab" data-v="today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Today</button>
+<button data-a="tab" data-v="plan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="7" y="13" width="4" height="4" rx="1" fill="currentColor"/></svg>Plan</button>
+<button data-a="tab" data-v="book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 21a2 2 0 0 1 2-2h13v2z" fill="currentColor"/><path d="M9 8h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Phrases</button>
+<button data-a="tab" data-v="set"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="7" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="17" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Settings</button>
+</nav>
+<div id="modal" hidden></div>
+<div id="toast" role="status" hidden></div>
+
+<script type="text/plain" id="cur">
+# Week 1 — Survival & you
+@1|Greetings|Hola · ¿Cómo estás? · Me llamo…|Use tú with friends and people your age; use usted with elders, officials and staff when unsure. ¿Cómo estás? is tú; ¿Cómo está? is usted.
+Hola, buenos días.|Hi, good morning.
+Buenas tardes.|Good afternoon.
+Buenas noches.|Good evening / good night.
+¿Cómo estás?|How are you? (informal)
+Bien, gracias. ¿Y tú?|Good, thanks. And you?
+¿Qué tal?|How's it going?
+Más o menos.|So-so.
+¿Cómo te llamas?|What's your name?
+Me llamo Alex.|My name is Alex.
+Mucho gusto.|Nice to meet you.
+Igualmente.|Likewise.
+Hasta luego.|See you later.
+>A|Hola, buenos días.|Hi, good morning.
+>B|Buenos días. ¿Cómo estás?|Good morning. How are you?
+>A|Bien, gracias. ¿Y tú?|Good, thanks. And you?
+>B|Muy bien. Me llamo Sofía. ¿Cómo te llamas?|Very good. My name is Sofía. What's your name?
+>A|Me llamo Alex. Mucho gusto.|My name is Alex. Nice to meet you.
+>B|Igualmente. ¡Hasta luego!|Likewise. See you later!
+?¿Cómo estás hoy?|How are you today?|Estoy bien, gracias. ¿Y tú?
+?¿Cómo te llamas?|What's your name?|Me llamo Alex. Mucho gusto.
+?Buenas tardes, ¿qué tal?|Good afternoon, how's it going?|Buenas tardes. Todo bien, gracias.
+?¿Cómo está usted?|How are you? (formal)|Muy bien, gracias. ¿Y usted?
+
+@2|Where you're from & what you do|Soy de… · Vivo en… · Soy ingeniero|Ser (soy) is for identity and origin: Soy de Estados Unidos. With professions, drop "un/una": Soy ingeniero, not Soy un ingeniero.
+¿De dónde eres?|Where are you from?
+Soy de Estados Unidos.|I'm from the United States.
+¿Dónde vives?|Where do you live?
+Vivo en Washington.|I live in Washington.
+¿A qué te dedicas?|What do you do (for work)?
+Soy ingeniero.|I'm an engineer.
+Trabajo en una empresa.|I work at a company.
+Soy estudiante.|I'm a student.
+Soy músico.|I'm a musician.
+Hablo un poco de español.|I speak a little Spanish.
+Estoy aprendiendo español.|I'm learning Spanish.
+>A|¿De dónde eres?|Where are you from?
+>B|Soy de Estados Unidos. ¿Y tú?|I'm from the United States. And you?
+>A|Soy de México, de Guadalajara. ¿Dónde vives?|I'm from Mexico, from Guadalajara. Where do you live?
+>B|Vivo en Washington. Estoy aprendiendo español.|I live in Washington. I'm learning Spanish.
+>A|¡Qué bien! ¿A qué te dedicas?|How nice! What do you do?
+>B|Soy ingeniero. ¿Y tú?|I'm an engineer. And you?
+>A|Soy profesora.|I'm a teacher.
+?¿De dónde eres?|Where are you from?|Soy de Estados Unidos.
+?¿Dónde vives?|Where do you live?|Vivo en Washington, en una ciudad pequeña.
+?¿A qué te dedicas?|What do you do?|Soy ingeniero. Trabajo en una empresa.
+?¿Hablas español?|Do you speak Spanish?|Hablo un poco. Estoy aprendiendo.
+
+@3|Numbers & age|Tengo … años · Mi número es…|Age uses tener (to have): Tengo veintidós años, literally "I have 22 years." Numbers 16 to 29 are written as one word: dieciséis, veintidós.
+uno, dos, tres, cuatro, cinco|one, two, three, four, five
+seis, siete, ocho, nueve, diez|six, seven, eight, nine, ten
+once, doce, trece, catorce, quince|eleven, twelve, thirteen, fourteen, fifteen
+dieciséis, diecisiete, dieciocho, diecinueve, veinte|sixteen to twenty
+veintiuno, veintidós, treinta|twenty-one, twenty-two, thirty
+¿Cuántos años tienes?|How old are you?
+Tengo veintidós años.|I'm twenty-two.
+¿Cuál es tu número de teléfono?|What's your phone number?
+Mi número es cinco, cinco, cinco, dos, ocho.|My number is five, five, five, two, eight.
+¿Cuántos hay?|How many are there?
+Hay tres.|There are three.
+>A|¿Cuántos años tienes?|How old are you?
+>B|Tengo veintidós años. ¿Y tú?|I'm twenty-two. And you?
+>A|Tengo treinta. ¿Cuál es tu número?|I'm thirty. What's your number?
+>B|Es cinco, cinco, cinco, dos, ocho, cuatro, uno.|It's 555-2841.
+>A|Perfecto, gracias.|Perfect, thanks.
+>B|De nada.|You're welcome.
+?¿Cuántos años tienes?|How old are you?|Tengo veintidós años.
+?¿Cuánto es diez más cinco?|What's ten plus five?|Diez más cinco son quince.
+?¿Cuál es tu número de teléfono?|What's your phone number?|Mi número es cinco, cinco, cinco, uno, dos, tres, cuatro.
+?Cuenta del uno al diez.|Count from one to ten.|Uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez.
+
+@4|Survival phrases|No entiendo · ¿Puede repetir? · Más despacio|These phrases keep a conversation alive when you're lost. Use them without shame: people appreciate the effort far more than perfect grammar.
+No entiendo.|I don't understand.
+¿Puede repetir, por favor?|Can you repeat, please? (formal)
+Más despacio, por favor.|Slower, please.
+¿Cómo se dice "spoon" en español?|How do you say "spoon" in Spanish?
+¿Qué significa eso?|What does that mean?
+¿Habla inglés?|Do you speak English? (formal)
+Perdón, no sé.|Sorry, I don't know.
+Disculpe.|Excuse me (to get attention).
+Con permiso.|Excuse me (to get past someone).
+Lo siento.|I'm sorry.
+Por favor. Gracias. De nada.|Please. Thank you. You're welcome.
+>A|Disculpe, ¿dónde está el baño?|Excuse me, where is the bathroom?
+>B|Está al fondo, a la izquierda.|It's at the back, on the left.
+>A|Perdón, no entiendo. ¿Puede repetir, por favor?|Sorry, I don't understand. Can you repeat, please?
+>B|Claro. Al fondo, a la izquierda.|Sure. At the back, on the left.
+>A|Ah, ¡muchas gracias!|Ah, thank you very much!
+>B|De nada.|You're welcome.
+?|Someone said something you didn't catch.|Perdón, no entiendo. ¿Puede repetir, por favor?
+?|Someone is speaking too fast.|Más despacio, por favor.
+?¿Me entiendes?|Do you understand me?|Sí, un poco. Más despacio, por favor.
+?|You need to squeeze past someone on a bus.|Con permiso.
+
+@5|Feelings & locations (estar)|Estoy… · ¿Dónde está…? · Tengo hambre|Estar is for temporary states and locations: Estoy cansado, El baño está allí. Ser is for identity: Soy ingeniero. Adjectives match gender: cansado for a man, cansada for a woman.
+Estoy cansado.|I'm tired.
+Estoy muy bien.|I'm very well.
+Estoy feliz.|I'm happy.
+Estoy un poco nervioso.|I'm a little nervous.
+Tengo hambre.|I'm hungry.
+Tengo sed.|I'm thirsty.
+¿Dónde está el baño?|Where's the bathroom?
+Está aquí.|It's here.
+Está allí.|It's over there.
+¿Dónde estás?|Where are you?
+Estoy en casa.|I'm at home.
+>A|¡Hola! ¿Dónde estás?|Hi! Where are you?
+>B|Estoy en casa. ¿Y tú?|I'm at home. And you?
+>A|Estoy en el centro. ¿Cómo estás?|I'm downtown. How are you?
+>B|Estoy un poco cansado, pero bien.|I'm a little tired, but good.
+>A|¿Tienes hambre? Hay un restaurante aquí.|Are you hungry? There's a restaurant here.
+>B|¡Sí, tengo mucha hambre! Voy ahora.|Yes, I'm very hungry! I'm coming now.
+?¿Cómo estás hoy?|How are you today?|Estoy un poco cansado, pero estoy bien.
+?¿Dónde estás ahora?|Where are you right now?|Estoy en casa.
+?¿Tienes hambre?|Are you hungry?|Sí, tengo hambre. ¿Y tú?
+?|Ask politely where the bathroom is.|Disculpe, ¿dónde está el baño?
+
+@6|Likes & dislikes|Me gusta · Me encanta · No me gusta|Gustar works like "it pleases me": Me gusta el café for one thing, Me gustan los tacos for plural things. Me encanta means "I love it."
+Me gusta el café.|I like coffee.
+Me gustan los tacos.|I like tacos.
+No me gusta el frío.|I don't like the cold.
+Me encanta la música.|I love music.
+¿Te gusta viajar?|Do you like to travel?
+Sí, me gusta mucho.|Yes, I like it a lot.
+No mucho.|Not much.
+¿Qué te gusta hacer?|What do you like to do?
+Me gusta caminar en las montañas.|I like walking in the mountains.
+A mí también.|Me too.
+A mí tampoco.|Me neither.
+>A|¿Qué te gusta hacer?|What do you like to do?
+>B|Me encanta la música. También me gusta caminar en las montañas.|I love music. I also like walking in the mountains.
+>A|¡A mí también! ¿Te gusta el café?|Me too! Do you like coffee?
+>B|Sí, me gusta mucho. ¿Y a ti?|Yes, I like it a lot. And you?
+>A|No mucho. Me gusta más el té.|Not much. I like tea more.
+>B|Bueno, ¡no pasa nada!|Well, no problem!
+?¿Qué te gusta hacer?|What do you like to do?|Me gusta la música y me gusta caminar en las montañas.
+?¿Te gusta la comida mexicana?|Do you like Mexican food?|Sí, me encantan los tacos.
+?¿Qué no te gusta?|What don't you like?|No me gusta el frío.
+?¿Te gusta viajar?|Do you like to travel?|Sí, me gusta mucho viajar.
+
+# Week 2 — Daily life
+@8|Wants & needs|Quiero · Necesito · Me gustaría|Follow these with a noun (Quiero agua) or a verb in its base form (Quiero comer). Me gustaría sounds more polite than quiero.
+Quiero agua, por favor.|I want water, please.
+Quiero comer algo.|I want to eat something.
+Necesito ayuda.|I need help.
+Necesito ir al banco.|I need to go to the bank.
+Me gustaría un café.|I'd like a coffee.
+Me gustaría ir a la playa.|I'd like to go to the beach.
+¿Qué quieres hacer?|What do you want to do?
+¿Necesitas algo?|Do you need anything?
+No necesito nada, gracias.|I don't need anything, thanks.
+Quiero practicar español.|I want to practice Spanish.
+>A|¿Qué quieres hacer hoy?|What do you want to do today?
+>B|Me gustaría ir a la playa. ¿Y tú?|I'd like to go to the beach. And you?
+>A|Necesito ir al banco primero.|I need to go to the bank first.
+>B|Está bien. ¿Necesitas algo más?|Okay. Do you need anything else?
+>A|No, nada más. ¿Quieres comer algo después?|No, nothing else. Do you want to eat something after?
+>B|¡Sí! Quiero comer tacos.|Yes! I want to eat tacos.
+?¿Qué quieres hacer este fin de semana?|What do you want to do this weekend?|Quiero descansar y me gustaría ir a las montañas.
+?¿Necesitas algo?|Do you need anything?|No necesito nada, gracias.
+?¿Qué te gustaría tomar?|What would you like to drink?|Me gustaría un café, por favor.
+?¿Por qué quieres aprender español?|Why do you want to learn Spanish?|Quiero hablar con más personas y viajar.
+
+@9|Ordering food & drinks|Para mí… · ¿Me trae…? · La cuenta|At restaurants, say "Para mí…" (for me) or "¿Me trae…?" (could you bring me…). Ask for the bill with "La cuenta, por favor."
+Una mesa para dos, por favor.|A table for two, please.
+¿Qué me recomienda?|What do you recommend?
+Para mí, los tacos de pollo.|For me, the chicken tacos.
+¿Me trae un vaso de agua?|Could you bring me a glass of water?
+Sin cebolla, por favor.|Without onion, please.
+¿Tiene algo vegetariano?|Do you have anything vegetarian?
+Está delicioso.|It's delicious.
+La cuenta, por favor.|The check, please.
+¿Puedo pagar con tarjeta?|Can I pay by card?
+Para llevar.|To go.
+>A|Buenas noches. ¿Mesa para cuántos?|Good evening. A table for how many?
+>B|Para dos, por favor.|For two, please.
+>A|Aquí tienen el menú. ¿Qué van a tomar?|Here's the menu. What will you have to drink?
+>B|Una limonada, por favor. ¿Qué me recomienda?|A lemonade, please. What do you recommend?
+>A|Los tacos al pastor son muy buenos.|The al pastor tacos are very good.
+>B|Perfecto, para mí los tacos al pastor, sin cebolla.|Perfect, for me the al pastor tacos, no onion.
+>A|Muy bien. Enseguida se los traigo.|Very good. I'll bring them right away.
+?¿Qué van a tomar?|What will you have to drink?|Para mí, un agua mineral, por favor.
+?¿Ya saben qué van a pedir?|Do you know what you'll order?|Sí, para mí los tacos de pollo, por favor.
+?¿Algo más?|Anything else?|No, gracias. La cuenta, por favor.
+?¿Para comer aquí o para llevar?|For here or to go?|Para llevar, por favor.
+
+@10|Daily routine: -ar verbs|hablo · trabajo · estudio|Present tense of -ar verbs: yo hablo, tú hablas, él or ella habla, nosotros hablamos, ellos hablan. You can drop the pronoun: Trabajo means "I work."
+Trabajo de lunes a viernes.|I work Monday to Friday.
+Hablo inglés y un poco de español.|I speak English and a little Spanish.
+Estudio español todos los días.|I study Spanish every day.
+Cocino en casa.|I cook at home.
+Escucho música en el carro.|I listen to music in the car.
+Camino al trabajo.|I walk to work.
+¿Trabajas hoy?|Are you working today?
+Mi amigo trabaja mucho.|My friend works a lot.
+Nosotros hablamos por teléfono.|We talk on the phone.
+Ellos practican fútbol.|They practice soccer.
+>A|¿Trabajas hoy?|Are you working today?
+>B|Sí, trabajo de lunes a viernes. ¿Y tú?|Yes, I work Monday to Friday. And you?
+>A|Hoy no. Estudio en la universidad.|Not today. I study at the university.
+>B|¿Qué estudias?|What do you study?
+>A|Estudio medicina. ¿Hablas inglés en el trabajo?|I study medicine. Do you speak English at work?
+>B|Sí, pero practico español todos los días.|Yes, but I practice Spanish every day.
+?¿Trabajas o estudias?|Do you work or study?|Trabajo. Soy ingeniero.
+?¿Cocinas en casa?|Do you cook at home?|Sí, cocino en casa casi todos los días.
+?¿Qué música escuchas?|What music do you listen to?|Escucho de todo, pero me gusta mucho el rock.
+?¿Cuántas horas trabajas al día?|How many hours do you work a day?|Trabajo ocho o nueve horas al día.
+
+@11|More daily verbs: -er/-ir|como · vivo · bebo · salgo|-er verbs: como, comes, come, comemos, comen. -ir verbs: vivo, vives, vive, vivimos, viven. Add frequency words: siempre (always), a veces (sometimes), nunca (never).
+Como a las doce.|I eat at twelve.
+Bebo café por la mañana.|I drink coffee in the morning.
+Vivo solo.|I live alone.
+Escribo mensajes en español.|I write messages in Spanish.
+Leo antes de dormir.|I read before sleeping.
+Siempre desayuno.|I always eat breakfast.
+A veces salgo con amigos.|Sometimes I go out with friends.
+Casi nunca veo la tele.|I almost never watch TV.
+¿Dónde comes normalmente?|Where do you usually eat?
+Me levanto a las seis.|I get up at six.
+>A|¿A qué hora te levantas?|What time do you get up?
+>B|Me levanto a las seis. Siempre bebo café por la mañana.|I get up at six. I always drink coffee in the morning.
+>A|¿Desayunas?|Do you eat breakfast?
+>B|A veces. ¿Y tú?|Sometimes. And you?
+>A|Siempre desayuno. Y por la noche leo antes de dormir.|I always eat breakfast. And at night I read before sleeping.
+>B|Yo casi nunca leo. Veo series.|I almost never read. I watch shows.
+?¿A qué hora te levantas?|What time do you get up?|Me levanto a las seis y media.
+?¿Qué comes normalmente en el desayuno?|What do you usually eat for breakfast?|Normalmente como huevos y bebo café.
+?¿Sales con amigos los fines de semana?|Do you go out with friends on weekends?|A veces salgo con amigos, pero normalmente descanso.
+?¿Vives solo o con otras personas?|Do you live alone or with other people?|Vivo solo en un apartamento.
+
+@12|Time & days|¿Qué hora es? · A las… · Los lunes|Es la una for 1:00, Son las dos for 2:00 and later. "A las ocho" means "at eight." Los lunes means "on Mondays" (as a habit). Days aren't capitalized in Spanish.
+¿Qué hora es?|What time is it?
+Es la una.|It's one o'clock.
+Son las tres y media.|It's three thirty.
+Son las ocho menos cuarto.|It's a quarter to eight.
+¿A qué hora empieza?|What time does it start?
+A las nueve de la mañana.|At nine in the morning.
+lunes, martes, miércoles, jueves|Monday, Tuesday, Wednesday, Thursday
+viernes, sábado, domingo|Friday, Saturday, Sunday
+Los sábados juego fútbol.|On Saturdays I play soccer.
+Hoy es viernes.|Today is Friday.
+mañana, pasado mañana|tomorrow, the day after tomorrow
+>A|Perdón, ¿qué hora es?|Excuse me, what time is it?
+>B|Son las tres y media.|It's three thirty.
+>A|¡Uy! Mi clase empieza a las cuatro.|Oops! My class starts at four.
+>B|¿Qué día es tu clase?|What day is your class?
+>A|Los martes y los jueves.|Tuesdays and Thursdays.
+>B|Bueno, todavía tienes tiempo.|Well, you still have time.
+?¿Qué hora es ahora?|What time is it now?|Son las siete y cuarto.
+?¿Qué día es hoy?|What day is today?|Hoy es miércoles.
+?¿Qué haces los sábados?|What do you do on Saturdays?|Los sábados descanso y a veces camino en las montañas.
+?¿A qué hora empiezas a trabajar?|What time do you start work?|Empiezo a trabajar a las ocho de la mañana.
+
+@13|Family & people|Tengo un hermano · Mi mamá es…|Possessives: mi (my), tu (your), su (his, her, their). Add -s for plural: mis padres. Describe people with ser: Mi hermana es alta.
+Tengo un hermano y una hermana.|I have a brother and a sister.
+Mis padres viven en California.|My parents live in California.
+Mi mamá es muy simpática.|My mom is very nice.
+Mi papá trabaja mucho.|My dad works a lot.
+¿Tienes hermanos?|Do you have siblings?
+Soy hijo único.|I'm an only child.
+¿Estás casado?|Are you married?
+No, soy soltero.|No, I'm single.
+Mi mejor amigo se llama Daniel.|My best friend's name is Daniel.
+Somos una familia grande.|We're a big family.
+>A|¿Tienes hermanos?|Do you have siblings?
+>B|Sí, tengo un hermano. Es mayor que yo. ¿Y tú?|Yes, I have a brother. He's older than me. And you?
+>A|Tengo dos hermanas. Somos una familia grande.|I have two sisters. We're a big family.
+>B|¿Viven cerca?|Do they live nearby?
+>A|No, mis padres y mis hermanas viven en Monterrey.|No, my parents and my sisters live in Monterrey.
+>B|¡Qué lejos! ¿Los visitas mucho?|That's far! Do you visit them a lot?
+>A|Dos veces al año.|Twice a year.
+?¿Tienes hermanos?|Do you have siblings?|Sí, tengo un hermano. Es mayor que yo.
+?¿Dónde vive tu familia?|Where does your family live?|Mi familia vive en otro estado, un poco lejos.
+?¿Cómo es tu mejor amigo?|What's your best friend like?|Mi mejor amigo es muy divertido y simpático.
+?¿Estás casado?|Are you married?|No, soy soltero.
+
+# Week 3 — Getting around
+@15|Directions|¿Dónde está…? · A la derecha · Todo recto|Todo recto or derecho means straight ahead. A la derecha is to the right; a la izquierda is to the left. Cerca de and lejos de mean near and far from.
+¿Dónde está la estación?|Where is the station?
+¿Hay un supermercado cerca?|Is there a supermarket nearby?
+¿Cómo llego al centro?|How do I get downtown?
+Siga todo recto.|Go straight ahead. (formal)
+Gire a la derecha.|Turn right.
+Gire a la izquierda.|Turn left.
+Está en la esquina.|It's on the corner.
+Está a dos cuadras.|It's two blocks away.
+Está cerca de aquí.|It's close to here.
+Está lejos.|It's far.
+¿Se puede ir caminando?|Can you walk there?
+>A|Disculpe, ¿hay una farmacia cerca?|Excuse me, is there a pharmacy nearby?
+>B|Sí, está a dos cuadras.|Yes, it's two blocks away.
+>A|¿Cómo llego?|How do I get there?
+>B|Siga todo recto y luego gire a la derecha. Está en la esquina.|Go straight and then turn right. It's on the corner.
+>A|¿Se puede ir caminando?|Can I walk there?
+>B|Sí, claro. Son cinco minutos.|Yes, of course. It's five minutes.
+>A|Muchas gracias.|Thank you very much.
+?|Ask if there's an ATM nearby. (ATM: cajero)|Disculpe, ¿hay un cajero cerca?
+?¿Dónde está el hotel?|Where is the hotel?|Siga todo recto y gire a la izquierda. Está en la esquina.
+?¿Está lejos el centro?|Is downtown far?|No, está cerca. Se puede ir caminando.
+?|Ask how to get to the beach.|Disculpe, ¿cómo llego a la playa?
+
+@16|Transport & travel|Quiero ir a… · ¿A qué hora sale…?|Boleto means ticket in Latin America (billete in Spain). Ida y vuelta is round trip. Salir is to leave; llegar is to arrive.
+Quiero ir a la playa.|I want to go to the beach.
+¿Cuánto cuesta un boleto a Cancún?|How much is a ticket to Cancún?
+Un boleto de ida y vuelta, por favor.|A round-trip ticket, please.
+¿A qué hora sale el autobús?|What time does the bus leave?
+¿A qué hora llega?|What time does it arrive?
+¿De dónde sale?|Where does it leave from?
+¿Cuánto tiempo tarda?|How long does it take?
+Lléveme a este hotel, por favor.|Take me to this hotel, please.
+¿Cuánto le debo?|How much do I owe you?
+El vuelo está retrasado.|The flight is delayed.
+>A|Buenos días. Un boleto a Mérida, por favor.|Good morning. A ticket to Mérida, please.
+>B|¿Solo ida o ida y vuelta?|One way or round trip?
+>A|Ida y vuelta. ¿A qué hora sale el próximo autobús?|Round trip. What time does the next bus leave?
+>B|Sale a las diez y cuarto.|It leaves at ten fifteen.
+>A|¿Cuánto tiempo tarda?|How long does it take?
+>B|Unas cuatro horas. Son seiscientos pesos.|About four hours. It's six hundred pesos.
+?¿Adónde quieres ir?|Where do you want to go?|Quiero ir a la playa este fin de semana.
+?¿Solo ida o ida y vuelta?|One way or round trip?|Ida y vuelta, por favor.
+?|You're in a taxi. Ask to go to the airport. (airport: aeropuerto)|Al aeropuerto, por favor.
+?¿Cuánto tiempo tardas en llegar al trabajo?|How long does it take you to get to work?|Tardo veinte minutos en carro.
+
+@17|Shopping & money|¿Cuánto cuesta? · Me lo llevo|Cuesta for one item, cuestan for several. Me lo llevo or me la llevo (I'll take it) matches the item's gender. Big numbers: cien 100, doscientos 200, quinientos 500, mil 1000.
+¿Cuánto cuesta esto?|How much does this cost?
+¿Cuánto cuestan?|How much are they?
+Cuesta cincuenta pesos.|It costs fifty pesos.
+Es muy caro.|It's very expensive.
+¿Tiene algo más barato?|Do you have anything cheaper?
+¿Me hace un descuento?|Can you give me a discount?
+Solo estoy mirando, gracias.|I'm just looking, thanks.
+Me lo llevo.|I'll take it.
+¿Aceptan tarjeta?|Do you accept cards?
+Pago en efectivo.|I'll pay in cash.
+cien, doscientos, quinientos, mil|one hundred, two hundred, five hundred, one thousand
+>A|Buenas tardes. ¿Cuánto cuesta esta camisa?|Good afternoon. How much is this shirt?
+>B|Cuesta cuatrocientos pesos.|It's four hundred pesos.
+>A|Es un poco cara. ¿Me hace un descuento?|It's a bit expensive. Can you give me a discount?
+>B|Se la dejo en trescientos cincuenta.|I'll let you have it for three hundred fifty.
+>A|Está bien, me la llevo. ¿Aceptan tarjeta?|Okay, I'll take it. Do you accept cards?
+>B|Sí, claro.|Yes, of course.
+?¿Le puedo ayudar en algo?|Can I help you with anything?|Solo estoy mirando, gracias.
+?Son ochocientos pesos.|That's eight hundred pesos.|Es muy caro. ¿Tiene algo más barato?
+?¿Cómo va a pagar?|How will you pay?|Con tarjeta, por favor.
+?|You like a jacket (una chaqueta) and want to buy it.|Me gusta mucho. Me la llevo.
+
+@18|Hotels & lodging|Tengo una reservación · ¿Está incluido…?|Reservación is common in Mexico; reserva is used elsewhere. Both are understood everywhere.
+Tengo una reservación a nombre de Alex.|I have a reservation under the name Alex.
+¿Tienen habitaciones disponibles?|Do you have rooms available?
+Una habitación para dos noches.|A room for two nights.
+¿El desayuno está incluido?|Is breakfast included?
+¿A qué hora es la salida?|What time is checkout?
+¿Cuál es la contraseña del wifi?|What's the wifi password?
+El aire acondicionado no funciona.|The air conditioning doesn't work.
+¿Puedo dejar mi maleta aquí?|Can I leave my suitcase here?
+Necesito otra toalla.|I need another towel.
+¿Dónde puedo estacionar?|Where can I park?
+>A|Buenas tardes, tengo una reservación a nombre de Alex Rivera.|Good afternoon, I have a reservation under Alex Rivera.
+>B|Sí, aquí está. Una habitación para tres noches.|Yes, here it is. A room for three nights.
+>A|Perfecto. ¿El desayuno está incluido?|Perfect. Is breakfast included?
+>B|Sí, de siete a diez de la mañana.|Yes, from seven to ten in the morning.
+>A|¿Y a qué hora es la salida?|And what time is checkout?
+>B|A las doce. Aquí tiene su llave.|At twelve. Here's your key.
+?¿En qué le puedo ayudar?|How can I help you?|Tengo una reservación a nombre de Alex.
+?¿Para cuántas noches?|For how many nights?|Para dos noches, por favor.
+?|Your room has no hot water. Tell the front desk. (hot water: agua caliente)|Disculpe, no hay agua caliente en mi habitación.
+?¿Necesita algo más?|Do you need anything else?|Sí, ¿cuál es la contraseña del wifi?
+
+@19|Obligation & ability|Tengo que · Puedo · Hay que|Tener que plus a verb means "have to." Poder (puedo, puedes, puede) means "can." Hay que means "one must" in general. ¿Se puede…? asks if something is allowed or possible.
+Tengo que trabajar mañana.|I have to work tomorrow.
+Tengo que irme.|I have to go.
+No puedo hoy.|I can't today.
+¿Puedes ayudarme?|Can you help me?
+¿Puedo pagar aquí?|Can I pay here?
+Hay que reservar antes.|You have to book in advance.
+¿Se puede nadar aquí?|Can you swim here?
+No se puede fumar.|No smoking allowed.
+Tienes que probar esto.|You have to try this.
+¿Qué tengo que hacer?|What do I have to do?
+>A|¿Quieres ir al cine esta noche?|Do you want to go to the movies tonight?
+>B|No puedo, tengo que trabajar mañana temprano.|I can't, I have to work early tomorrow.
+>A|¿Y el sábado? ¿Puedes?|And Saturday? Can you?
+>B|El sábado sí puedo. ¿Hay que comprar boletos antes?|Saturday I can. Do we have to buy tickets in advance?
+>A|Sí, hay que reservar en línea.|Yes, you have to book online.
+>B|Perfecto. Ahora tengo que irme. ¡Nos vemos!|Perfect. Now I have to go. See you!
+?¿Qué tienes que hacer mañana?|What do you have to do tomorrow?|Tengo que trabajar y tengo que ir al supermercado.
+?¿Puedes salir esta noche?|Can you go out tonight?|No puedo, tengo que estudiar.
+?|Ask if you can swim at this beach.|¿Se puede nadar en esta playa?
+?¿Qué hay que hacer para aprender español?|What do you have to do to learn Spanish?|Hay que practicar todos los días y hablar mucho.
+
+@20|Weather & descriptions|Hace calor · Está lloviendo · Es bonito|Weather uses hacer: hace calor, hace frío, hace sol, hace viento. Weather happening now: está lloviendo, está nevando. Adjectives usually go after the noun: una ciudad bonita.
+Hace mucho calor.|It's very hot.
+Hace frío hoy.|It's cold today.
+Hace sol.|It's sunny.
+Está lloviendo.|It's raining.
+Está nublado.|It's cloudy.
+¿Qué tiempo hace allá?|What's the weather like there?
+Es una ciudad muy bonita.|It's a very pretty city.
+La playa es tranquila.|The beach is peaceful.
+El agua está fría.|The water is cold.
+En invierno nieva mucho.|In winter it snows a lot.
+>A|¿Qué tiempo hace allá?|What's the weather like there?
+>B|Hace mucho frío. En invierno nieva mucho aquí.|It's very cold. In winter it snows a lot here.
+>A|¡Qué diferente! Aquí hace sol y mucho calor.|How different! Here it's sunny and very hot.
+>B|¡Qué envidia! ¿Cómo es tu ciudad?|I'm jealous! What's your city like?
+>A|Es pequeña pero muy bonita, y la playa es tranquila.|It's small but very pretty, and the beach is peaceful.
+>B|Me gustaría visitarla.|I'd like to visit it.
+?¿Qué tiempo hace hoy?|What's the weather like today?|Hace frío y está nublado.
+?¿Cómo es tu ciudad?|What's your city like?|Es una ciudad pequeña y tranquila. En invierno hace frío.
+?¿Prefieres el calor o el frío?|Do you prefer heat or cold?|Prefiero el calor. No me gusta el frío.
+?¿Qué tiempo hace en verano donde vives?|What's the weather like in summer where you live?|En verano hace mucho calor y hace sol.
+
+# Week 4 — Plans & opinions
+@22|Future plans: ir a|Voy a… · ¿Qué vas a hacer?|Ir a plus a verb means "going to": voy a, vas a, va a, vamos a, van a. It's the easiest way to talk about the future.
+Voy a viajar en febrero.|I'm going to travel in February.
+¿Qué vas a hacer este fin de semana?|What are you going to do this weekend?
+Voy a descansar.|I'm going to rest.
+Vamos a comer juntos.|We're going to eat together.
+Va a llover mañana.|It's going to rain tomorrow.
+Voy a llamar a mi mamá.|I'm going to call my mom.
+No voy a salir esta noche.|I'm not going out tonight.
+¿Vas a venir?|Are you going to come?
+Vamos a ver.|We'll see.
+Este año voy a aprender español.|This year I'm going to learn Spanish.
+>A|¿Qué vas a hacer este fin de semana?|What are you going to do this weekend?
+>B|Voy a ir a las montañas con unos amigos.|I'm going to go to the mountains with some friends.
+>A|¡Qué padre! ¿Van a acampar?|How cool! Are you going to camp?
+>B|Sí, vamos a acampar dos noches. ¿Y tú?|Yes, we're going to camp two nights. And you?
+>A|Yo no voy a hacer nada. Voy a descansar.|I'm not going to do anything. I'm going to rest.
+>B|¡También es un buen plan!|That's a good plan too!
+?¿Qué vas a hacer mañana?|What are you going to do tomorrow?|Mañana voy a trabajar y después voy a cocinar.
+?¿Qué vas a hacer este fin de semana?|What are you going to do this weekend?|Voy a descansar y voy a ver a unos amigos.
+?¿Vas a viajar este año?|Are you going to travel this year?|Sí, voy a viajar en febrero.
+?¿Qué vas a cenar hoy?|What are you going to have for dinner today?|Voy a cenar pasta.
+
+@23|Making plans & invitations|¿Quieres…? · ¿Te gustaría…? · Nos vemos…|Invite with ¿Quieres + verb? or the softer ¿Te gustaría + verb? Accept with ¡Claro! or ¡Me encantaría! Decline politely: Lo siento, no puedo.
+¿Quieres tomar un café?|Do you want to get a coffee?
+¿Te gustaría venir con nosotros?|Would you like to come with us?
+¡Claro que sí!|Of course!
+¡Me encantaría!|I'd love to!
+Lo siento, no puedo. Tengo planes.|Sorry, I can't. I have plans.
+¿Cuándo te queda bien?|When works for you?
+¿Qué tal el jueves?|How about Thursday?
+¿Nos vemos a las siete?|Shall we meet at seven?
+¿Dónde nos vemos?|Where should we meet?
+Te mando la dirección.|I'll send you the address.
+>A|Oye, ¿te gustaría cenar con nosotros el viernes?|Hey, would you like to have dinner with us on Friday?
+>B|¡Me encantaría! ¿A qué hora?|I'd love to! What time?
+>A|¿Nos vemos a las ocho?|Shall we meet at eight?
+>B|Perfecto. ¿Dónde nos vemos?|Perfect. Where should we meet?
+>A|En un restaurante en el centro. Te mando la dirección.|At a restaurant downtown. I'll send you the address.
+>B|¡Genial! Nos vemos el viernes.|Great! See you Friday.
+?¿Quieres tomar un café mañana?|Do you want to get coffee tomorrow?|¡Claro que sí! ¿A qué hora?
+?¿Te gustaría ir a una fiesta el sábado?|Would you like to go to a party on Saturday?|Lo siento, no puedo. Tengo planes.
+?¿Cuándo te queda bien?|When works for you?|¿Qué tal el jueves a las seis?
+?|Invite a friend to go hiking on Sunday. (to go hiking: ir de excursión)|¿Quieres ir de excursión el domingo?
+
+@24|Hobbies & free time|En mi tiempo libre… · Juego · Toco|Jugar is to play a game or sport (juego fútbol). Tocar is to play an instrument (toco la guitarra). Hacer covers many activities: hago ejercicio, hago senderismo.
+En mi tiempo libre, toco la guitarra.|In my free time, I play guitar.
+Juego videojuegos a veces.|I play video games sometimes.
+Hago ejercicio tres veces por semana.|I exercise three times a week.
+Me gusta hacer senderismo.|I like hiking.
+Veo películas de terror.|I watch horror movies.
+Escribo canciones.|I write songs.
+¿Qué haces en tu tiempo libre?|What do you do in your free time?
+¿Tocas algún instrumento?|Do you play an instrument?
+Soy fan del fútbol.|I'm a soccer fan.
+Me gusta mucho nadar.|I really like swimming.
+>A|¿Qué haces en tu tiempo libre?|What do you do in your free time?
+>B|Toco la guitarra y escribo canciones.|I play guitar and write songs.
+>A|¡No me digas! ¿Qué tipo de música?|No way! What kind of music?
+>B|Un poco de todo, pero más pop y rock. ¿Y tú?|A bit of everything, but mostly pop and rock. And you?
+>A|Yo hago senderismo y juego fútbol los domingos.|I go hiking and play soccer on Sundays.
+>B|¡Qué buena onda! A mí también me gusta el senderismo.|That's cool! I like hiking too.
+?¿Qué haces en tu tiempo libre?|What do you do in your free time?|En mi tiempo libre toco la guitarra y hago senderismo.
+?¿Tocas algún instrumento?|Do you play an instrument?|Sí, toco la guitarra.
+?¿Haces ejercicio?|Do you exercise?|Sí, hago ejercicio tres veces por semana.
+?¿Qué tipo de películas te gustan?|What kind of movies do you like?|Me gustan las películas de terror y de ciencia ficción.
+
+@25|Work talk|¿A qué te dedicas? · Me dedico a…|Me dedico a… means "I work in…" Trabajo en plus a place or field; trabajo como plus a role. These cover the "So what do you do?" moment.
+¿A qué te dedicas?|What do you do for a living?
+Me dedico a la ingeniería.|I work in engineering.
+Trabajo como ingeniero aeroespacial.|I work as an aerospace engineer.
+Trabajo en una empresa de cohetes.|I work at a rocket company.
+Me gusta mucho mi trabajo.|I really like my job.
+Es un trabajo interesante pero difícil.|It's an interesting but hard job.
+Trabajo en equipo.|I work in a team.
+Tengo una reunión a las diez.|I have a meeting at ten.
+¿Cuánto tiempo llevas ahí?|How long have you been there?
+Llevo un año en la empresa.|I've been at the company for a year.
+>A|¿Y tú, a qué te dedicas?|And you, what do you do?
+>B|Soy ingeniero. Trabajo en una empresa de cohetes.|I'm an engineer. I work at a rocket company.
+>A|¿En serio? ¡Qué interesante! ¿Te gusta?|Really? How interesting! Do you like it?
+>B|Sí, me encanta. Es difícil, pero trabajo con un equipo muy bueno.|Yes, I love it. It's hard, but I work with a very good team.
+>A|¿Cuánto tiempo llevas ahí?|How long have you been there?
+>B|Llevo un año. ¿Y tú?|One year. And you?
+>A|Yo soy maestra de primaria.|I'm an elementary school teacher.
+?¿A qué te dedicas?|What do you do?|Soy ingeniero. Trabajo en una empresa aeroespacial.
+?¿Te gusta tu trabajo?|Do you like your job?|Sí, me gusta mucho. Es interesante pero difícil.
+?¿Cómo es un día normal en tu trabajo?|What's a normal day at work like?|Llego a las ocho, tengo reuniones y trabajo en equipo.
+?¿Cuánto tiempo llevas en tu trabajo?|How long have you been at your job?|Llevo un año en la empresa.
+
+@26|Health & emergencies|Me duele… · Necesito un médico|Me duele plus a body part: Me duele la cabeza. Use me duelen for plural parts. The emergency number is 911 in both Mexico and the US.
+Me duele la cabeza.|My head hurts.
+Me duele el estómago.|My stomach hurts.
+Me siento mal.|I feel sick.
+Necesito un médico.|I need a doctor.
+¿Dónde hay una farmacia?|Where is there a pharmacy?
+Soy alérgico a la penicilina.|I'm allergic to penicillin.
+¡Ayuda!|Help!
+Llame a una ambulancia, por favor.|Call an ambulance, please.
+Perdí mi pasaporte.|I lost my passport.
+¿Tiene algo para el dolor?|Do you have something for the pain?
+>A|Buenas tardes. ¿Qué le pasa?|Good afternoon. What's wrong?
+>B|Me siento mal. Me duele mucho el estómago.|I feel sick. My stomach hurts a lot.
+>A|¿Desde cuándo?|Since when?
+>B|Desde anoche. ¿Tiene algo para el dolor?|Since last night. Do you have something for the pain?
+>A|Sí, tome esto cada ocho horas. ¿Es alérgico a algo?|Yes, take this every eight hours. Are you allergic to anything?
+>B|No, a nada. Muchas gracias.|No, nothing. Thank you very much.
+?¿Qué te pasa?|What's wrong?|Me duele la cabeza y me siento mal.
+?¿Es alérgico a algún medicamento?|Are you allergic to any medication?|No, no soy alérgico a nada.
+?|You lost your passport. Tell a police officer.|Disculpe, perdí mi pasaporte. ¿Me puede ayudar?
+?|Your friend fell and is hurt. Ask someone to call an ambulance.|¡Ayuda! Llame a una ambulancia, por favor.
+
+@27|Opinions|Creo que · Me parece que · Estoy de acuerdo|Creo que or pienso que plus a sentence means "I think that." Me parece means "it seems to me." Agree with Estoy de acuerdo; disagree softly with No estoy seguro.
+Creo que es una buena idea.|I think it's a good idea.
+Pienso que tienes razón.|I think you're right.
+Me parece muy interesante.|It seems very interesting to me.
+Estoy de acuerdo.|I agree.
+No estoy de acuerdo.|I disagree.
+No estoy seguro.|I'm not sure.
+¿Qué opinas?|What do you think?
+Para mí, lo más importante es la familia.|For me, the most important thing is family.
+Depende.|It depends.
+En mi opinión, es demasiado caro.|In my opinion, it's too expensive.
+>A|¿Qué opinas de la película?|What do you think of the movie?
+>B|Me pareció muy buena. Creo que el final es increíble.|I thought it was very good. I think the ending is incredible.
+>A|No estoy de acuerdo. Para mí, es demasiado larga.|I disagree. For me, it's too long.
+>B|Bueno, tienes razón, es un poco larga.|Well, you're right, it's a bit long.
+>A|Pero la música es excelente.|But the music is excellent.
+>B|¡En eso estamos de acuerdo!|On that we agree!
+?¿Qué opinas de aprender idiomas con apps?|What do you think about learning languages with apps?|Creo que ayudan, pero hay que hablar con personas.
+?¿Es mejor vivir en la ciudad o en el campo?|Is it better to live in the city or the countryside?|Depende. Para mí, el campo es más tranquilo.
+?¿Qué es lo más importante en un trabajo?|What's most important in a job?|Para mí, lo más importante es aprender y tener un buen equipo.
+?¿Crees que el café es necesario?|Do you think coffee is necessary?|Sí, creo que es necesario. ¡No puedo vivir sin café!
+
+# Week 5 — The past
+@29|Past tense: -ar verbs|hablé · trabajé · ¿Qué hiciste?|Past tense (preterite) of -ar verbs: hablé, hablaste, habló, hablamos, hablaron. The accent matters: hablo is "I speak," habló is "he spoke." ¿Qué hiciste? means "What did you do?"
+¿Qué hiciste ayer?|What did you do yesterday?
+Ayer trabajé todo el día.|Yesterday I worked all day.
+Hablé con mi mamá.|I talked with my mom.
+Cociné pasta.|I cooked pasta.
+Estudié español por dos horas.|I studied Spanish for two hours.
+Escuché un podcast.|I listened to a podcast.
+Compré comida.|I bought food.
+¿Llamaste a tu amigo?|Did you call your friend?
+Ella llegó tarde.|She arrived late.
+Viajamos a México el año pasado.|We traveled to Mexico last year.
+>A|¿Qué hiciste ayer?|What did you do yesterday?
+>B|Trabajé todo el día y después cociné en casa.|I worked all day and then cooked at home.
+>A|¿Qué cocinaste?|What did you cook?
+>B|Preparé pasta con verduras. ¿Y tú?|I made pasta with vegetables. And you?
+>A|Yo descansé. Escuché música y hablé con mi hermana.|I rested. I listened to music and talked with my sister.
+>B|¡Qué buen día!|What a good day!
+?¿Qué hiciste ayer?|What did you do yesterday?|Ayer trabajé, cociné y estudié español.
+?¿Con quién hablaste hoy?|Who did you talk to today?|Hablé con mis compañeros de trabajo.
+?¿Qué cenaste anoche?|What did you have for dinner last night?|Cené pollo con arroz.
+?¿Cuánto tiempo estudiaste hoy?|How long did you study today?|Estudié dos horas.
+
+@30|Past tense: -er/-ir verbs|comí · salí · vi|-er and -ir verbs share past endings: comí, comiste, comió, comimos, comieron. Salir gives salí, escribir gives escribí, ver gives vi.
+Comí en un restaurante.|I ate at a restaurant.
+Salí con mis amigos.|I went out with my friends.
+Vi una película.|I watched a movie.
+Bebí demasiado café.|I drank too much coffee.
+Escribí una canción.|I wrote a song.
+Viví en otra ciudad por un año.|I lived in another city for a year.
+¿Dormiste bien?|Did you sleep well?
+Dormí muy poco.|I slept very little.
+¿Recibiste mi mensaje?|Did you get my message?
+Perdí las llaves.|I lost my keys.
+>A|¿Dormiste bien?|Did you sleep well?
+>B|No, dormí muy poco. Anoche salí con mis amigos.|No, I slept very little. Last night I went out with my friends.
+>A|¿Adónde fueron?|Where did you go?
+>B|Comimos en un restaurante y después vimos una película.|We ate at a restaurant and then watched a movie.
+>A|¿Recibiste mi mensaje?|Did you get my message?
+>B|¡Ay, perdón! Sí, lo vi, pero no te respondí.|Oh, sorry! Yes, I saw it, but I didn't answer you.
+?¿Dormiste bien anoche?|Did you sleep well last night?|Sí, dormí ocho horas.
+?¿Qué comiste hoy?|What did you eat today?|Comí huevos en el desayuno y una ensalada al mediodía.
+?¿Cuál fue la última película que viste?|What was the last movie you saw?|Vi una película de terror. Me gustó mucho.
+?¿Saliste el fin de semana pasado?|Did you go out last weekend?|Sí, salí con unos amigos a cenar.
+
+@31|Irregular past|fui · hice · tuve · estuve|Learn the top irregulars as chunks. Ir and ser share fui, fuiste, fue. Hacer gives hice, hiciste, hizo. Tener gives tuve, estar gives estuve, poder gives pude.
+Fui al supermercado.|I went to the supermarket.
+Fue increíble.|It was incredible.
+Hice ejercicio.|I exercised.
+No hice nada.|I didn't do anything.
+Tuve un día muy largo.|I had a very long day.
+Estuve en casa todo el día.|I was at home all day.
+No pude dormir.|I couldn't sleep.
+¿Adónde fuiste?|Where did you go?
+¿Cómo fue tu día?|How was your day?
+Tuve que trabajar el sábado.|I had to work on Saturday.
+>A|¿Cómo fue tu fin de semana?|How was your weekend?
+>B|Fue increíble. Fui a la playa con mi familia.|It was incredible. I went to the beach with my family.
+>A|¡Qué suerte! Yo tuve que trabajar el sábado.|Lucky you! I had to work on Saturday.
+>B|¿Y el domingo?|And Sunday?
+>A|Estuve en casa todo el día. No hice nada.|I was home all day. I didn't do anything.
+>B|Bueno, también hay que descansar.|Well, you have to rest too.
+?¿Cómo fue tu día?|How was your day?|Fue un día muy largo. Tuve muchas reuniones.
+?¿Adónde fuiste el fin de semana pasado?|Where did you go last weekend?|Fui a las montañas con unos amigos.
+?¿Hiciste ejercicio esta semana?|Did you exercise this week?|Sí, hice ejercicio dos veces.
+?¿Dónde estuviste ayer por la tarde?|Where were you yesterday afternoon?|Estuve en el trabajo hasta las seis.
+
+@32|Telling what happened|Primero · Luego · Después · Al final|Sequence words make stories easy to follow: primero (first), luego or después (then), más tarde (later), al final (in the end).
+Primero, desayuné.|First, I had breakfast.
+Luego fui al trabajo.|Then I went to work.
+Después, comí con un amigo.|After that, I ate with a friend.
+Más tarde, regresé a casa.|Later, I went back home.
+Al final, me acosté temprano.|In the end, I went to bed early.
+Por la mañana fui al gimnasio.|In the morning I went to the gym.
+Por la tarde trabajé en casa.|In the afternoon I worked at home.
+Por la noche vi una serie.|At night I watched a show.
+De repente, empezó a llover.|Suddenly, it started to rain.
+¿Y luego qué pasó?|And then what happened?
+>A|¿Qué hiciste el sábado?|What did you do on Saturday?
+>B|Primero desayuné con un amigo. Luego fuimos al mercado.|First I had breakfast with a friend. Then we went to the market.
+>A|¿Y luego qué pasó?|And then what happened?
+>B|De repente empezó a llover y no teníamos paraguas.|Suddenly it started to rain and we didn't have an umbrella.
+>A|¡No! ¿Qué hicieron?|No! What did you do?
+>B|Entramos a un café. Al final, fue un día muy bonito.|We went into a café. In the end, it was a really nice day.
+?Cuéntame tu mañana de hoy.|Tell me about your morning today.|Primero me levanté a las seis. Luego desayuné y después fui al trabajo.
+?¿Qué hiciste anoche?|What did you do last night?|Primero cené. Luego vi una serie y al final me acosté a las once.
+?¿Y luego qué pasó?|And then what happened?|Luego regresé a casa y descansé.
+?|Tell a short story about a surprise using "de repente".|Fui al parque y de repente empezó a llover.
+
+@33|Travel stories|Fui a… · Conocí · Me encantó|Conocer in the past (conocí) means "I met someone" or "I got to know a place." Me encantó means "I loved it."
+Fui a Costa Rica hace dos años.|I went to Costa Rica two years ago.
+Visité muchos lugares.|I visited a lot of places.
+Conocí a gente muy amable.|I met very kind people.
+Me encantó la comida.|I loved the food.
+Nadé en el mar.|I swam in the sea.
+Probé comida típica.|I tried typical food.
+Me quedé en un hostal.|I stayed in a hostel.
+Fue el mejor viaje de mi vida.|It was the best trip of my life.
+¿Adónde viajaste?|Where did you travel?
+Saqué muchas fotos.|I took lots of photos.
+>A|¿Adónde viajaste el año pasado?|Where did you travel last year?
+>B|Fui a Colombia. Visité Bogotá y Cartagena.|I went to Colombia. I visited Bogotá and Cartagena.
+>A|¡Qué bien! ¿Qué te pareció?|How great! What did you think?
+>B|Me encantó. Conocí a gente muy amable y probé comida típica.|I loved it. I met very kind people and tried typical food.
+>A|¿Dónde te quedaste?|Where did you stay?
+>B|En un hostal en el centro. Fue el mejor viaje de mi vida.|In a hostel downtown. It was the best trip of my life.
+?¿Cuál fue tu mejor viaje?|What was your best trip?|Mi mejor viaje fue a las montañas. Hice senderismo y me encantó.
+?¿Qué comida probaste en tu último viaje?|What food did you try on your last trip?|Probé comida típica y me encantó.
+?¿Dónde te quedaste?|Where did you stay?|Me quedé en un hotel pequeño cerca del centro.
+?¿Conociste a gente nueva?|Did you meet new people?|Sí, conocí a gente muy amable.
+
+@34|Past time expressions|Ayer · Anoche · Hace dos años|Hace plus a length of time means "ago": hace dos años is "two years ago." La semana pasada is last week, el mes pasado is last month, anoche is last night.
+ayer, anoche|yesterday, last night
+anteayer|the day before yesterday
+la semana pasada|last week
+el mes pasado|last month
+el año pasado|last year
+hace dos días|two days ago
+hace mucho tiempo|a long time ago
+Empecé a estudiar español hace un mes.|I started studying Spanish a month ago.
+Me mudé aquí hace un año.|I moved here a year ago.
+¿Cuándo fue la última vez que viajaste?|When was the last time you traveled?
+>A|¿Cuándo empezaste a estudiar español?|When did you start studying Spanish?
+>B|Empecé hace un mes, más o menos.|I started about a month ago.
+>A|¡Hablas muy bien para un mes!|You speak very well for one month!
+>B|Gracias. Practico dos horas al día. ¿Cuándo llegaste a Estados Unidos?|Thanks. I practice two hours a day. When did you arrive in the US?
+>A|Llegué hace cinco años. Mi familia llegó el año pasado.|I arrived five years ago. My family arrived last year.
+>B|¿Y cuándo fue la última vez que visitaste tu país?|And when was the last time you visited your country?
+>A|Hace mucho tiempo. Tres años.|A long time ago. Three years.
+?¿Cuándo empezaste a estudiar español?|When did you start studying Spanish?|Empecé hace un mes.
+?¿Qué hiciste la semana pasada?|What did you do last week?|La semana pasada trabajé mucho y el sábado fui a caminar.
+?¿Cuándo fue la última vez que viajaste?|When was the last time you traveled?|Viajé hace dos meses.
+?¿Hace cuánto tiempo que vives en tu ciudad?|How long have you lived in your city?|Hace un año que vivo aquí.
+
+# Week 6 — Storytelling
+@36|Used to: the imperfect|Cuando era niño… · Vivía · Jugaba|The imperfect means "used to" or "was doing." -ar verbs: jugaba, jugabas, jugaba. -er and -ir verbs: vivía, comía. Irregulars: era (ser), iba (ir), veía (ver).
+Cuando era niño, vivía en otra ciudad.|When I was a kid, I lived in another city.
+Jugaba fútbol todos los días.|I used to play soccer every day.
+Iba a la escuela en autobús.|I used to go to school by bus.
+Mi abuela cocinaba muy bien.|My grandma used to cook really well.
+Veía caricaturas los sábados.|I used to watch cartoons on Saturdays.
+Antes no me gustaban las verduras.|I used to not like vegetables.
+Siempre íbamos a la playa en verano.|We always used to go to the beach in summer.
+¿Qué hacías de niño?|What did you do as a kid?
+Tocaba el piano.|I used to play the piano.
+Era muy tímido.|I used to be very shy.
+>A|¿Qué hacías cuando eras niño?|What did you do when you were a kid?
+>B|Jugaba fútbol todos los días y tocaba el piano.|I played soccer every day and played the piano.
+>A|¿Dónde vivías?|Where did you live?
+>B|Vivía en una ciudad pequeña. Siempre íbamos al lago en verano.|I lived in a small town. We always went to the lake in summer.
+>A|Yo era muy tímido. Veía caricaturas todo el día.|I was very shy. I watched cartoons all day.
+>B|¡Ja, ja! Yo también veía muchas caricaturas.|Haha! I watched a lot of cartoons too.
+?¿Qué hacías cuando eras niño?|What did you do when you were a kid?|Jugaba con mis amigos y veía caricaturas.
+?¿Dónde vivías de niño?|Where did you live as a kid?|Vivía en una ciudad pequeña.
+?¿Cómo eras de niño?|What were you like as a kid?|Era muy curioso y un poco tímido.
+?¿Qué comida no te gustaba antes?|What food didn't you like before?|Antes no me gustaban las verduras. Ahora sí.
+
+@37|Describing the past|Era · Había · Estaba · Hacía|Use the imperfect to set the scene: Era tarde (it was late), Había mucha gente (there were lots of people), Estaba cansado (I was tired), Hacía frío (it was cold).
+Era muy tarde.|It was very late.
+Había mucha gente.|There were a lot of people.
+Hacía mucho frío.|It was very cold.
+Estaba muy cansado.|I was very tired.
+La casa era grande y vieja.|The house was big and old.
+El restaurante estaba lleno.|The restaurant was full.
+No había nadie.|There was nobody there.
+Tenía mucha hambre.|I was very hungry.
+Llovía mucho.|It was raining a lot.
+Todo estaba muy tranquilo.|Everything was very calm.
+>A|¿Cómo estuvo el concierto?|How was the concert?
+>B|Increíble, pero había muchísima gente.|Incredible, but there were tons of people.
+>A|¿Hacía frío?|Was it cold?
+>B|Sí, hacía mucho frío y llovía un poco.|Yes, it was very cold and raining a little.
+>A|¿Y después?|And afterward?
+>B|Era muy tarde y todos los restaurantes estaban llenos. Tenía mucha hambre.|It was very late and all the restaurants were full. I was very hungry.
+?¿Cómo era tu primera casa?|What was your first house like?|Era pequeña pero bonita. Tenía un jardín.
+?¿Qué tiempo hacía ayer?|What was the weather like yesterday?|Hacía frío y estaba nublado.
+?|Describe a party you went to: the people, the weather, the mood.|Había mucha gente, hacía calor y todos estaban felices.
+?¿Cómo te sentías esta mañana?|How were you feeling this morning?|Estaba un poco cansado, pero bien.
+
+@38|Two pasts together|Estaba… cuando…|The imperfect is the background (what was happening); the preterite is the event that interrupted it: Estaba cocinando cuando sonó el teléfono.
+Estaba cocinando cuando llamaste.|I was cooking when you called.
+Estaba durmiendo cuando sonó la alarma.|I was sleeping when the alarm went off.
+Caminaba por la calle cuando vi a un amigo.|I was walking down the street when I saw a friend.
+Mientras manejaba, escuchaba música.|While I was driving, I was listening to music.
+Llovía cuando salimos.|It was raining when we left.
+Era medianoche cuando llegué.|It was midnight when I arrived.
+Estaba en la ducha y se fue la luz.|I was in the shower and the power went out.
+No contesté porque estaba trabajando.|I didn't answer because I was working.
+¿Qué hacías cuando te llamé?|What were you doing when I called you?
+Lo conocí cuando vivía en Seattle.|I met him when I lived in Seattle.
+>A|¿Qué hacías cuando te llamé?|What were you doing when I called?
+>B|Estaba en la ducha. Perdón, no contesté.|I was in the shower. Sorry, I didn't answer.
+>A|No pasa nada. ¿Sabes qué me pasó hoy?|No worries. Do you know what happened to me today?
+>B|No, ¿qué?|No, what?
+>A|Caminaba por el centro cuando vi a nuestro profesor de la universidad.|I was walking downtown when I saw our college professor.
+>B|¡No me digas! ¿Y qué te dijo?|No way! And what did he say?
+>A|Que todavía se acuerda de nosotros.|That he still remembers us.
+?¿Qué hacías cuando te llamé?|What were you doing when I called you?|Estaba cocinando. Perdón, no escuché el teléfono.
+?|Tell what you were doing when something surprising happened.|Estaba trabajando cuando de repente se fue la luz.
+?¿Dónde vivías cuando conociste a tu mejor amigo?|Where did you live when you met your best friend?|Vivía en otra ciudad cuando lo conocí.
+?¿Qué tiempo hacía cuando saliste hoy?|What was the weather like when you left today?|Hacía frío cuando salí de casa.
+
+@39|Reacting in conversation|¡Qué bien! · ¡No me digas! · ¿En serio?|Short reactions show you're listening and buy you thinking time. ¡Qué + word! is everywhere: ¡Qué bien!, ¡Qué lástima!, ¡Qué suerte!
+¡Qué bien!|That's great!
+¡Qué padre!|How cool! (Mexico)
+¡Qué lástima!|What a shame!
+¡Qué suerte!|How lucky!
+¿En serio?|Seriously? Really?
+¡No me digas!|No way!
+¡Qué horror!|How awful!
+¡Felicidades!|Congratulations!
+Me alegro mucho.|I'm really happy for you.
+Ya veo.|I see.
+¡Claro!|Of course!
+>A|¡Me dieron el trabajo!|I got the job!
+>B|¿En serio? ¡Felicidades! Me alegro mucho.|Really? Congratulations! I'm so happy for you.
+>A|Gracias. Pero tengo que mudarme a otra ciudad.|Thanks. But I have to move to another city.
+>B|¡No me digas! ¿Adónde?|No way! Where?
+>A|A Guadalajara. Pero mi perro no puede venir conmigo al principio.|To Guadalajara. But my dog can't come with me at first.
+>B|¡Qué lástima! Bueno, ¡qué suerte con el trabajo!|What a shame! Well, how lucky with the job!
+?¡Voy a ir a Japón el mes que viene!|I'm going to Japan next month!|¡Qué padre! ¿Por cuánto tiempo?
+?Perdí mi celular ayer.|I lost my phone yesterday.|¡Qué lástima! ¿Dónde lo perdiste?
+?¡Me caso en junio!|I'm getting married in June!|¡Felicidades! Me alegro mucho.
+?Gané cien dólares en la lotería.|I won a hundred dollars in the lottery.|¿En serio? ¡Qué suerte!
+
+@40|Fillers & flow|Pues · Bueno · O sea · Es que…|Fillers make you sound natural and buy time: pues (well), bueno (okay, well), o sea (I mean), este (um, in Mexico), es que (the thing is), a ver (let's see).
+Pues, no sé.|Well, I don't know.
+Bueno, vamos.|Okay, let's go.
+O sea, no es fácil.|I mean, it's not easy.
+Este… ¿cómo se dice?|Um… how do you say it?
+Es que no tengo tiempo.|The thing is, I don't have time.
+A ver, déjame pensar.|Let's see, let me think.
+La verdad es que me gusta.|The truth is I like it.
+Por cierto, ¿cómo está tu familia?|By the way, how's your family?
+En fin, así es la vida.|Anyway, that's life.
+Es bonito, ¿sabes?|It's nice, you know?
+>A|¿Vienes a la fiesta mañana?|Are you coming to the party tomorrow?
+>B|Pues… es que tengo que trabajar temprano.|Well… the thing is I have to work early.
+>A|¡Ándale! Solo un rato.|Come on! Just for a bit.
+>B|A ver, déjame pensar… Bueno, voy un ratito.|Let's see, let me think… Okay, I'll go for a little while.
+>A|¡Eso! Por cierto, ¿viene tu hermano?|That's it! By the way, is your brother coming?
+>B|No sé, o sea, creo que sí.|I don't know, I mean, I think so.
+?¿Por qué no viniste ayer?|Why didn't you come yesterday?|Es que tuve que trabajar hasta tarde.
+?¿Qué piensas hacer en el futuro?|What do you plan to do in the future?|Pues, a ver… quiero viajar mucho y seguir aprendiendo.
+?¿Te gusta tu ciudad?|Do you like your city?|La verdad es que sí. O sea, es pequeña, pero es tranquila.
+?¿Cuál es tu comida favorita?|What's your favorite food?|Este… es difícil. Bueno, creo que los tacos.
+
+@41|Keeping it going|Cuéntame más · ¿Cómo fue? · ¿Por qué?|Follow-up questions keep people talking, and listening is half of a conversation. Turn their answer back with ¿Y tú?, ¿Por qué?, ¿Cómo fue?
+Cuéntame más.|Tell me more.
+¿Y luego qué pasó?|And then what happened?
+¿Cómo fue?|How was it?
+¿Por qué?|Why?
+¿Desde cuándo?|Since when?
+¿Cómo así?|How so?
+¿Qué me recomiendas?|What do you recommend?
+¿Y a ti qué te parece?|And what do you think?
+Qué interesante, no sabía eso.|How interesting, I didn't know that.
+Entonces, ¿tú eres de aquí?|So, are you from here?
+>A|Yo viví en Japón dos años.|I lived in Japan for two years.
+>B|¿En serio? Cuéntame más. ¿Cómo fue?|Really? Tell me more. How was it?
+>A|Fue muy interesante, pero difícil al principio.|It was very interesting, but hard at first.
+>B|¿Por qué?|Why?
+>A|Porque no hablaba japonés.|Because I didn't speak Japanese.
+>B|¿Y cómo aprendiste?|And how did you learn?
+>A|Hablando con todo el mundo, como tú ahora.|By talking to everyone, like you're doing now.
+?Ayer fui a un concierto.|Yesterday I went to a concert.|¿En serio? ¿Cómo fue? Cuéntame más.
+?Me mudé aquí hace tres años.|I moved here three years ago.|¿Ah, sí? ¿Por qué te mudaste?
+?Tengo un restaurante en el centro.|I have a restaurant downtown.|¡Qué interesante! ¿Qué tipo de comida tienen?
+?Estoy aprendiendo a tocar la guitarra.|I'm learning to play guitar.|¡Qué bien! ¿Desde cuándo?
+
+# Week 7 — Real-world situations
+@43|Phone & messages|¿Bueno? · ¿De parte de quién? · Te llamo luego|Answering the phone: ¿Bueno? in Mexico, ¿Aló? in much of South America. Mensaje means text message, and WhatsApp is the default in Latin America.
+¿Bueno?|Hello? (answering the phone, Mexico)
+¿Quién habla?|Who's speaking?
+¿De parte de quién?|Who's calling?
+¿Puedo hablar con Ana?|Can I speak with Ana?
+No está. ¿Quiere dejar un mensaje?|She's not here. Do you want to leave a message?
+Te llamo luego.|I'll call you later.
+Se cortó la llamada.|The call dropped.
+No te escucho bien.|I can't hear you well.
+Te mando un mensaje.|I'll text you.
+Mándame un WhatsApp.|Send me a WhatsApp.
+>A|¿Bueno?|Hello?
+>B|Hola, buenas tardes. ¿Puedo hablar con el señor Ramírez?|Hi, good afternoon. Can I speak with Mr. Ramírez?
+>A|¿De parte de quién?|Who's calling?
+>B|De parte de Alex, del hotel.|It's Alex, from the hotel.
+>A|Un momento… Lo siento, no está. ¿Quiere dejar un mensaje?|One moment… Sorry, he's not here. Do you want to leave a message?
+>B|Sí, por favor. Que me llame cuando pueda.|Yes, please. Ask him to call me when he can.
+?¿Bueno? ¿Quién habla?|Hello? Who's speaking?|Hola, habla Alex. ¿Está Ana?
+?¿De parte de quién?|Who's calling?|De parte de Alex.
+?|The connection is bad. Say you can't hear well and you'll call back.|No te escucho bien. Te llamo luego.
+?Lo siento, no está. ¿Quiere dejar un mensaje?|Sorry, he's not here. Do you want to leave a message?|Sí, por favor. Dígale que me llame.
+
+@44|Problems & complaints|Hay un problema · No funciona · Me cobraron de más|Stay polite but clear: Disculpe, hay un problema con… Then explain and ask: ¿Me puede ayudar? or ¿Lo puede cambiar?
+Disculpe, hay un problema con la cuenta.|Excuse me, there's a problem with the bill.
+Esto no funciona.|This doesn't work.
+Me cobraron de más.|They overcharged me.
+Pedí pollo, no carne.|I ordered chicken, not beef.
+La comida está fría.|The food is cold.
+¿Lo puede cambiar, por favor?|Can you change it, please?
+Quiero devolver esto.|I want to return this.
+¿Me puede dar un reembolso?|Can you give me a refund?
+Llevo media hora esperando.|I've been waiting for half an hour.
+No es lo que pedí.|It's not what I ordered.
+>A|Disculpe, creo que hay un error en la cuenta.|Excuse me, I think there's a mistake on the bill.
+>B|¿Qué pasó?|What happened?
+>A|Me cobraron dos limonadas, pero solo pedí una.|You charged me for two lemonades, but I only ordered one.
+>B|Tiene razón, perdone. Ahorita la corrijo.|You're right, sorry. I'll fix it right now.
+>A|Y también, la sopa estaba fría.|And also, the soup was cold.
+>B|Lo siento mucho. No le vamos a cobrar la sopa.|I'm very sorry. We won't charge you for the soup.
+?¿Todo bien con su comida?|Is everything okay with your food?|Disculpe, pedí pollo, no carne. ¿Lo puede cambiar?
+?|Your hotel room key doesn't work.|Disculpe, la llave de mi habitación no funciona.
+?¿En qué le puedo ayudar?|How can I help you?|Quiero devolver esto. No funciona.
+?|You've been waiting 40 minutes for your food. Complain politely.|Disculpe, llevo cuarenta minutos esperando. ¿Falta mucho?
+
+@45|Polite requests|¿Podría…? · Quisiera · ¿Le molesta si…?|The conditional softens requests: ¿Podría…? (could you), Quisiera (I'd like). With strangers and older people, use usted forms.
+¿Podría ayudarme, por favor?|Could you help me, please?
+¿Me podría decir dónde está el museo?|Could you tell me where the museum is?
+Quisiera una habitación, por favor.|I'd like a room, please.
+¿Le molesta si me siento aquí?|Do you mind if I sit here?
+¿Me haría un favor?|Would you do me a favor?
+¿Podría hablar más despacio?|Could you speak more slowly?
+¿Sería posible cambiar la fecha?|Would it be possible to change the date?
+Muy amable, gracias.|Very kind of you, thanks.
+Disculpe la molestia.|Sorry for the bother.
+Con mucho gusto.|With pleasure.
+>A|Disculpe la molestia, ¿me podría ayudar?|Sorry to bother you, could you help me?
+>B|Sí, claro. ¿Qué necesita?|Yes, of course. What do you need?
+>A|¿Me podría decir cómo llegar al museo?|Could you tell me how to get to the museum?
+>B|Con mucho gusto. Está a tres cuadras, todo recto.|With pleasure. It's three blocks away, straight ahead.
+>A|¿Le molesta si le tomo una foto al mapa?|Do you mind if I take a photo of the map?
+>B|No, para nada.|No, not at all.
+>A|Muy amable, gracias.|Very kind, thank you.
+?|Politely ask a stranger to take your photo. (to take a photo: tomar una foto)|Disculpe, ¿me podría tomar una foto, por favor?
+?¿Qué desea?|What would you like?|Quisiera un café con leche, por favor.
+?|Ask the person next to you if they mind if you open the window. (to open the window: abrir la ventana)|¿Le molesta si abro la ventana?
+?|Ask if it's possible to change your reservation to Friday.|¿Sería posible cambiar mi reservación al viernes?
+
+@46|Recommendations & advice|Te recomiendo · Deberías · Vale la pena|Te recomiendo plus a noun or verb. Deberías plus a verb means "you should." Yo que tú… means "if I were you…"
+¿Qué me recomiendas?|What do you recommend?
+Te recomiendo este restaurante.|I recommend this restaurant.
+Te recomiendo ir temprano.|I recommend going early.
+Deberías probar el mole.|You should try the mole.
+No deberías nadar ahí.|You shouldn't swim there.
+Yo que tú, iría en autobús.|If I were you, I'd go by bus.
+Vale la pena.|It's worth it.
+No vale la pena.|It's not worth it.
+¿Conoces un buen lugar para comer?|Do you know a good place to eat?
+Lo mejor es reservar antes.|The best thing is to book ahead.
+>A|¿Conoces un buen lugar para comer por aquí?|Do you know a good place to eat around here?
+>B|Sí, te recomiendo La Cocina de Rosa. Deberías probar el mole.|Yes, I recommend La Cocina de Rosa. You should try the mole.
+>A|¿Es caro?|Is it expensive?
+>B|Un poco, pero vale la pena. Yo que tú, iría temprano.|A bit, but it's worth it. If I were you, I'd go early.
+>A|¿Hay que reservar?|Do you have to book?
+>B|Los fines de semana, sí. Lo mejor es llamar antes.|On weekends, yes. The best thing is to call ahead.
+?¿Qué me recomiendas visitar en tu ciudad?|What do you recommend visiting in your city?|Te recomiendo ir al lago. Vale la pena.
+?Quiero aprender español rápido. ¿Qué hago?|I want to learn Spanish fast. What do I do?|Deberías hablar todos los días y escuchar podcasts.
+?¿Vale la pena ir a la playa en invierno?|Is it worth going to the beach in winter?|Yo que tú, iría en verano. En invierno hace frío.
+?Estoy muy cansado.|I'm very tired.|Deberías descansar y dormir temprano.
+
+@47|Comparisons|Más… que · Tan… como · El mejor|Más plus adjective plus que means "more… than"; menos… que means "less… than"; tan… como means "as… as." Irregular: mejor (better), peor (worse), mayor (older), menor (younger).
+Este es más barato que el otro.|This one is cheaper than the other one.
+Mi ciudad es más pequeña que Seattle.|My city is smaller than Seattle.
+El español es menos difícil de lo que pensaba.|Spanish is less difficult than I thought.
+Es tan bueno como el original.|It's as good as the original.
+Este café es mejor.|This coffee is better.
+Es el mejor restaurante de la ciudad.|It's the best restaurant in the city.
+Mi hermano es mayor que yo.|My brother is older than me.
+Hoy hace más calor que ayer.|It's hotter today than yesterday.
+Prefiero la playa a la montaña.|I prefer the beach to the mountains.
+¿Cuál es mejor?|Which one is better?
+>A|¿Cuál es mejor, el hotel del centro o el de la playa?|Which is better, the downtown hotel or the beach one?
+>B|El de la playa es más bonito, pero el del centro es más barato.|The beach one is prettier, but the downtown one is cheaper.
+>A|¿Y la comida?|And the food?
+>B|Es buena en los dos, pero la del centro es un poco mejor.|It's good at both, but the downtown one is a little better.
+>A|Prefiero la playa a la ciudad.|I prefer the beach to the city.
+>B|Entonces, ¡el de la playa! Es el mejor para ti.|Then the beach one! It's the best for you.
+?¿Qué prefieres, la playa o la montaña?|What do you prefer, the beach or the mountains?|Prefiero la montaña. Es más tranquila que la playa.
+?¿Es el español más difícil que el inglés?|Is Spanish harder than English?|Creo que el español es menos difícil. La pronunciación es más fácil.
+?¿Cuál es el mejor restaurante de tu ciudad?|What's the best restaurant in your city?|El mejor es un restaurante mexicano en el centro.
+?Compara tu ciudad con una ciudad grande.|Compare your city with a big city.|Mi ciudad es más pequeña y más tranquila, pero tiene menos restaurantes.
+
+@48|Feelings & small talk|Me siento… · Me preocupa · Estoy emocionado|Me siento plus an adjective means "I feel." Me preocupa and me da miedo work like gustar: Me da miedo volar (flying scares me). Estoy emocionado means "I'm excited." Avoid embarazado: it means pregnant!
+Me siento muy bien hoy.|I feel great today.
+Estoy emocionado por el viaje.|I'm excited about the trip.
+Me preocupa el trabajo.|Work worries me.
+Me da miedo volar.|Flying scares me.
+Estoy un poco estresado.|I'm a bit stressed.
+Me da mucha alegría verte.|It makes me so happy to see you.
+Estoy aburrido.|I'm bored.
+Me molesta el ruido.|The noise bothers me.
+¿Cómo te sientes?|How do you feel?
+No te preocupes.|Don't worry.
+>A|¿Cómo te sientes con el viaje?|How do you feel about the trip?
+>B|Estoy muy emocionado, pero me da un poco de miedo volar.|I'm really excited, but flying scares me a little.
+>A|No te preocupes, el vuelo es corto.|Don't worry, the flight is short.
+>B|Sí, pero también me preocupa el español. ¡No hablo perfecto!|Yes, but I'm also worried about my Spanish. I don't speak perfectly!
+>A|Hablas muy bien. La gente va a estar feliz de hablar contigo.|You speak very well. People will be happy to talk with you.
+>B|Gracias, me da mucha alegría escuchar eso.|Thanks, it makes me really happy to hear that.
+?¿Cómo te sientes hoy?|How do you feel today?|Me siento bien, pero un poco cansado.
+?¿Qué te da miedo?|What scares you?|Me dan miedo las arañas.
+?¿Qué te preocupa en este momento?|What worries you right now?|Me preocupa un poco el trabajo, pero estoy bien.
+?¿Por qué estás emocionado esta semana?|Why are you excited this week?|Estoy emocionado porque voy a ver a unos amigos.
+
+# Week 8 — Real conversations
+@50|Present perfect|He estado · ¿Has probado…? · Nunca he…|Haber plus a past participle: he, has, ha, hemos, han plus hablado, comido, vivido. Irregular participles: hecho, visto, dicho, ido. Perfect for experiences: ¿Has estado en México?
+¿Has estado en México?|Have you been to Mexico?
+He estado en Cancún una vez.|I've been to Cancún once.
+Nunca he probado el mole.|I've never tried mole.
+¿Has visto esta película?|Have you seen this movie?
+Todavía no la he visto.|I haven't seen it yet.
+He aprendido mucho este mes.|I've learned a lot this month.
+¿Qué has hecho hoy?|What have you done today?
+Ya he comido, gracias.|I've already eaten, thanks.
+Hemos viajado juntos muchas veces.|We've traveled together many times.
+¿Alguna vez has nadado con tortugas?|Have you ever swum with turtles?
+>A|¿Alguna vez has estado en México?|Have you ever been to Mexico?
+>B|Sí, he estado en Cancún, pero nunca he visitado la capital.|Yes, I've been to Cancún, but I've never visited the capital.
+>A|¡Tienes que ir! ¿Has probado los tacos al pastor?|You have to go! Have you tried al pastor tacos?
+>B|Sí, ¡me encantan! Pero todavía no he probado el mole.|Yes, I love them! But I haven't tried mole yet.
+>A|¿En serio? Yo he comido mole toda mi vida.|Really? I've eaten mole my whole life.
+>B|Entonces, ¿me recomiendas un lugar?|So, can you recommend a place?
+?¿Alguna vez has estado en otro país?|Have you ever been to another country?|Sí, he estado en México y en Canadá.
+?¿Qué has hecho hoy?|What have you done today?|Hoy he trabajado, he estudiado español y he cocinado.
+?¿Has aprendido mucho español este mes?|Have you learned a lot of Spanish this month?|Sí, he aprendido mucho. Ahora puedo hablar más.
+?¿Qué comida nunca has probado?|What food have you never tried?|Nunca he probado los chapulines.
+
+@51|Wishes: subjunctive chunks|Ojalá · Espero que… · Que te vaya bien|Don't study the subjunctive yet: memorize these chunks. After ojalá, espero que and quiero que, the verb changes form: Espero que estés bien.
+Ojalá que no llueva.|I hope it doesn't rain.
+Espero que estés bien.|I hope you're well.
+¡Que te vaya bien!|Hope it goes well! Take care!
+¡Que te diviertas!|Have fun!
+¡Que descanses!|Rest well!
+¡Que tengas un buen día!|Have a good day!
+¡Que te mejores!|Get well soon!
+Cuando quieras.|Whenever you want.
+Como quieras.|However you like.
+Quiero que vengas a mi fiesta.|I want you to come to my party.
+>A|Mañana me voy de viaje a la playa.|Tomorrow I'm leaving on a trip to the beach.
+>B|¡Qué bien! ¡Que te diviertas!|How nice! Have fun!
+>A|Gracias. Ojalá que no llueva.|Thanks. I hope it doesn't rain.
+>B|Ojalá. Oye, quiero que me mandes fotos.|Hopefully. Hey, I want you to send me photos.
+>A|Claro, cuando quieras. ¿Y tú, qué vas a hacer?|Sure, whenever you want. And you, what are you going to do?
+>B|Trabajar, como siempre. ¡Que te vaya bien!|Work, as always. Have a good trip!
+?Mañana tengo un examen muy importante.|Tomorrow I have a very important exam.|¡Que te vaya bien! Ojalá que salga todo bien.
+?Me siento enfermo.|I feel sick.|¡Que te mejores! Espero que descanses.
+?Me voy a una fiesta esta noche.|I'm going to a party tonight.|¡Que te diviertas!
+?¿Cuándo nos vemos otra vez?|When will we see each other again?|Cuando quieras. Espero que pronto.
+
+@52|What if|Si tengo tiempo… · Si tuviera…|Real conditions use the present: Si tengo tiempo, voy. For dreams, learn the chunk Si tuviera…, me gustaría… (If I had…, I'd like…).
+Si tengo tiempo, te llamo.|If I have time, I'll call you.
+Si llueve, nos quedamos en casa.|If it rains, we'll stay home.
+Si quieres, te acompaño.|If you want, I'll go with you.
+Si puedo, voy mañana.|If I can, I'll go tomorrow.
+Si no entiendo, te pregunto.|If I don't understand, I'll ask you.
+Si tuviera más tiempo, viajaría más.|If I had more time, I'd travel more.
+Si tuviera dinero, compraría una casa en la playa.|If I had money, I'd buy a house on the beach.
+Si fuera tú, hablaría con él.|If I were you, I'd talk to him.
+¿Qué harías si ganaras la lotería?|What would you do if you won the lottery?
+Me gustaría vivir en otro país.|I'd like to live in another country.
+>A|¿Qué harías si ganaras la lotería?|What would you do if you won the lottery?
+>B|Si tuviera mucho dinero, viajaría por toda Latinoamérica.|If I had a lot of money, I'd travel all over Latin America.
+>A|¿Y tu trabajo?|And your job?
+>B|Me gustaría seguir trabajando, pero menos horas. ¿Y tú?|I'd like to keep working, but fewer hours. And you?
+>A|Yo compraría una casa en la playa.|I'd buy a house on the beach.
+>B|Bueno, si quieres, te visito. ¡Ja, ja!|Well, if you want, I'll visit you. Haha!
+?¿Qué haces si llueve el fin de semana?|What do you do if it rains on the weekend?|Si llueve, me quedo en casa y veo películas.
+?¿Qué harías si ganaras la lotería?|What would you do if you won the lottery?|Si ganara la lotería, viajaría por todo el mundo.
+?¿Adónde irías si pudieras ir a cualquier lugar?|Where would you go if you could go anywhere?|Si pudiera, iría a Argentina.
+?¿Me llamas mañana?|Will you call me tomorrow?|Sí, si tengo tiempo, te llamo.
+
+@53|Goals & dreams|Mi meta es… · Mi sueño es…|Why you're learning makes great small talk. Mi meta es (my goal is), mi sueño es (my dream is), estoy aprendiendo… porque… (I'm learning… because…).
+Mi meta es hablar español con fluidez.|My goal is to speak Spanish fluently.
+Mi sueño es viajar por todo el mundo.|My dream is to travel the whole world.
+Estoy aprendiendo español porque quiero hablar con más gente.|I'm learning Spanish because I want to talk to more people.
+Algún día quiero trabajar en otro país.|Someday I want to work in another country.
+En cinco años, quiero vivir cerca del mar.|In five years, I want to live near the sea.
+Estoy trabajando en un proyecto nuevo.|I'm working on a new project.
+Me gustaría aprender a surfear.|I'd like to learn to surf.
+Poco a poco.|Little by little.
+Lo importante es no rendirse.|The important thing is not to give up.
+Cada día hablo un poco mejor.|Every day I speak a little better.
+>A|¿Por qué estás aprendiendo español?|Why are you learning Spanish?
+>B|Porque quiero hablar con más gente y viajar por Latinoamérica.|Because I want to talk with more people and travel around Latin America.
+>A|¡Qué bien! ¿Cuál es tu meta?|Great! What's your goal?
+>B|Mi meta es tener conversaciones normales, como esta.|My goal is to have normal conversations, like this one.
+>A|¡Pues ya lo estás logrando!|Well, you're already doing it!
+>B|Poco a poco. Lo importante es no rendirse.|Little by little. The important thing is not to give up.
+?¿Por qué estás aprendiendo español?|Why are you learning Spanish?|Estoy aprendiendo porque quiero hablar con más gente y viajar.
+?¿Cuál es tu sueño?|What's your dream?|Mi sueño es viajar por todo el mundo y hacer música.
+?¿Dónde te ves en cinco años?|Where do you see yourself in five years?|En cinco años, quiero tener más experiencia y hablar español con fluidez.
+?¿En qué proyecto estás trabajando ahora?|What project are you working on now?|Estoy trabajando en un proyecto nuevo en el trabajo y también hago música.
+
+@54|Local culture talk|¿Qué es lo típico? · ¿Eres de aquí?|Locals love talking about their food, places and traditions. Ask, and react with interest. ¿Qué es lo típico de aquí? is a great opener.
+¿Qué es lo típico de aquí?|What's typical here?
+¿Cuál es la comida típica?|What's the typical food?
+¿Qué lugares me recomiendas visitar?|What places do you recommend I visit?
+¿Hay alguna fiesta tradicional?|Is there a traditional festival?
+¿Eres de aquí?|Are you from here?
+¿Cómo se dice esto aquí?|How do you say this here?
+Me encanta la cultura de aquí.|I love the culture here.
+¿Qué significa esa palabra?|What does that word mean?
+Es mi primera vez aquí.|It's my first time here.
+La gente es muy amable.|The people are very kind.
+>A|¿Es tu primera vez aquí?|Is it your first time here?
+>B|Sí, llegué hace tres días. ¿Eres de aquí?|Yes, I arrived three days ago. Are you from here?
+>A|Sí, nací aquí. ¿Qué te parece?|Yes, I was born here. What do you think of it?
+>B|Me encanta. La gente es muy amable. ¿Cuál es la comida típica?|I love it. The people are very kind. What's the typical food?
+>A|Tienes que probar la cochinita pibil. Y no te pierdas el mercado.|You have to try cochinita pibil. And don't miss the market.
+>B|¡Gracias! ¿Hay alguna fiesta tradicional este mes?|Thanks! Is there a traditional festival this month?
+>A|Sí, el fin de semana hay una feria en el centro.|Yes, there's a fair downtown this weekend.
+?¿Es tu primera vez aquí?|Is it your first time here?|Sí, es mi primera vez. Me encanta.
+?¿Qué te parece la comida de aquí?|What do you think of the food here?|Me encanta. ¿Cuál es la comida típica?
+?|Ask a local what places they recommend visiting.|¿Qué lugares me recomiendas visitar?
+?¿Qué es lo típico de tu región?|What's typical in your region?|En mi región hay muchas montañas, lagos y granjas.
+
+@55|Goodbyes & keeping in touch|Fue un placer · ¿Me pasas tu número?|Warm goodbyes matter. Fue un placer (it was a pleasure), nos mantenemos en contacto (let's keep in touch), cuídate (take care).
+Fue un placer conocerte.|It was a pleasure to meet you.
+Me la pasé muy bien.|I had a great time.
+¿Me pasas tu número?|Can you give me your number?
+¿Tienes WhatsApp?|Do you have WhatsApp?
+Nos mantenemos en contacto.|Let's keep in touch.
+Gracias por todo.|Thanks for everything.
+Ya me tengo que ir.|I have to go now.
+Cuídate mucho.|Take good care.
+¡Nos vemos pronto!|See you soon!
+Si vienes a Estados Unidos, avísame.|If you come to the US, let me know.
+>A|Bueno, ya me tengo que ir.|Well, I have to go now.
+>B|¡Ay, qué rápido! Fue un placer conocerte.|Oh, so soon! It was a pleasure to meet you.
+>A|Igualmente. Me la pasé muy bien. ¿Tienes WhatsApp?|Likewise. I had a great time. Do you have WhatsApp?
+>B|Sí, ¿me pasas tu número?|Yes, can you give me your number?
+>A|Claro. Si vienes a Estados Unidos, avísame.|Sure. If you come to the US, let me know.
+>B|¡Seguro! Cuídate mucho y nos mantenemos en contacto.|Definitely! Take care and let's keep in touch.
+?Bueno, me tengo que ir. Fue un placer.|Well, I have to go. It was a pleasure.|Igualmente, fue un placer. ¡Cuídate mucho!
+?¿Tienes WhatsApp?|Do you have WhatsApp?|Sí, ¿me pasas tu número?
+?|Thank your host for everything and say you'll keep in touch.|Gracias por todo. Nos mantenemos en contacto.
+?¿Te la pasaste bien?|Did you have a good time?|Sí, me la pasé muy bien. ¡Gracias!
+</script>
+
+<script>
+(()=>{
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ymd(new Date());
+const addDays=(s,k)=>{const[y,m,d]=s.split('-').map(Number);return ymd(new Date(y,m-1,d+k))};
+const fmtDate=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString(undefined,{month:'short',day:'numeric'})};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const sshuffle=(arr,seed)=>{const r=mulberry(seed),a=arr.slice();for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+const lev=(a,b)=>{const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]};
+const sim=(a,b)=>{a=norm(a);b=norm(b);const L=Math.max(a.length,b.length);return L?1-lev(a,b)/L:1};
+const pct=x=>Math.round((x||0)*100)+'%';
+const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;
+const fmtT=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const cls=s=>s>=.8?'good':s>=.6?'mid':'low';
+const I={
+play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>',
+mic:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+check:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+rec:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="#d2452b"/></svg>',
+stop:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></svg>'};
+const TILE='<svg class="tile" aria-hidden="true"><defs><pattern id="tp" width="64" height="64" patternUnits="userSpaceOnUse"><rect width="64" height="64" fill="none" stroke="rgba(255,255,255,.16)"/><path d="M32 7c9 12 9 17 0 25-9-8-9-13 0-25zM57 32c-12 9-17 9-25 0 8-9 13-9 25 0zM32 57c-9-12-9-17 0-25 9 8 9 13 0 25zM7 32c12-9 17-9 25 0-8 9-13 9-25 0z" fill="rgba(255,255,255,.2)"/><circle cx="32" cy="32" r="6" fill="#f4b41a"/><path d="M0 8q8 0 8-8M64 8q-8 0-8-8M0 56q8 0 8 8M64 56q-8 0-8 8" stroke="rgba(244,180,26,.55)" stroke-width="2" fill="none"/></pattern></defs><rect width="100%" height="100%" fill="url(#tp)"/></svg>';
+
+/* ---------- curriculum ---------- */
+const C={};
+(()=>{let cur=null;$('#cur').textContent.split('\n').forEach(raw=>{const l=raw.trim();if(!l||l[0]==='#')return;
+ if(l[0]==='@'){const[n,title,pattern,tip]=l.slice(1).split('|');cur=C[+n]={n:+n,title,pattern,tip,ph:[],dl:[],pr:[]}}
+ else if(!cur)return;
+ else if(l[0]==='>'){const[s,es,en]=l.slice(1).split('|');cur.dl.push({s,es,en})}
+ else if(l[0]==='?'){const[es,en,a]=l.slice(1).split('|');cur.pr.push({es,en,a})}
+ else{const[es,en]=l.split('|');cur.ph.push({es,en,id:'d'+cur.n+'-'+cur.ph.length,n:cur.n})}})})();
+const CD=Object.keys(C).map(Number).sort((a,b)=>a-b);
+const PH={};CD.forEach(n=>C[n].ph.forEach(p=>PH[p.id]=p));
+const ALLPH=Object.values(PH);
+const PLAN=Array.from({length:60},(_,i)=>{const n=i+1;if(n<=56){const w=Math.ceil(n/7),pos=(n-1)%7+1;return{n,w,pos,type:pos===7?'check':'learn'}}return{n,w:9,pos:n-56,type:n===60?'final':'sprint'}});
+const WEEKS=['','Survival & you','Daily life','Getting around','Plans & opinions','The past','Storytelling','Real-world situations','Real conversations','Final sprint'];
+const SECS=[0,20,20,30,30,45,45,60,60,60];
+const TOPICS={1:['Introduce yourself: your name, where you’re from, where you live, what you do and what you like.','Say how you feel today, where you are, and three things you like and don’t like.'],2:['Walk through your daily routine from morning to night, with times.','Describe your family or friends: who they are, where they live, what they do.'],3:['Explain how to get from your home to your favorite place in town.','Describe a city you like: the weather, what it’s like, what you can do there.'],4:['Your plans for next weekend and next month, ending with an invitation to a friend.','Your work and hobbies, and your opinion about them.'],5:['What you did last weekend, step by step (primero, luego, después…).','Your best trip ever: where you went, what you did, what you ate.'],6:['Your childhood: where you lived, what you were like, what you used to do.','Tell a story: what was happening when something surprising happened.'],7:['Role-play: complain about a problem at a hotel and politely ask for a fix.','Recommend places to eat and visit where you live, comparing them.'],8:['Things you have done and never done, and what you hope for this year.','Your goals and dreams, and why you’re learning Spanish.']};
+const ALLTOP=Object.values(TOPICS).flat().concat(['Your favorite movie or music: what it’s about and why you like it.','A problem you solved at work, explained simply.','What you would do with a free month and no limits.']);
+const IMM={1:['Beginner comprehensible-input videos or podcasts (for example Dreaming Spanish’s beginner level, or Coffee Break Spanish). Download episodes so they play offline.','Replay today’s dialogue in the background while you cook, drive or walk.'],3:['A show you already know well, dubbed in Spanish with Spanish subtitles.','Learner podcasts that stay in Spanish the whole time.','Real conversation with a tutor (iTalki, Preply) or an exchange partner (Tandem, HelloTalk). Clumsy is fine; that’s the point.'],5:['Intermediate learner podcasts, or YouTube creators who speak Spanish about topics you like.','Conversation two or three times a week with a tutor or exchange partner. Voice-message exchanges count.'],7:['A daily conversation with a native speaker: tutor, exchange partner, coworker or someone at a local business.','TV or podcasts made for native speakers, with Spanish subtitles.']};
+const imm=w=>IMM[w>=7?7:w>=5?5:w>=3?3:1];
+const SOUNDS=[['a','like “ah” in father','casa, mapa'],['e','like “eh” in bet','mesa, leche'],['i','like “ee” in see','sí, libro'],['o','a short, pure “oh”','hola, todo'],['u','like “oo” in food','uno, mucho'],['ñ','like “ny” in canyon','mañana, España'],['r between vowels','a quick tap, like the tt in American “butter”','pero, caro'],['rr, and r at the start','a rolled trill','perro, rojo'],['j, and g before e or i','a breathy h from the throat','jugo, gente'],['ll and y','like English y','me llamo, yo'],['h','always silent','hola, hora'],['z, and c before e or i','like s (Latin America)','zapato, cinco'],['v','sounds like a soft b','vamos, vivir'],['accent marks','show the stressed syllable','café, teléfono']];
+const weekDays=w=>CD.filter(d=>PLAN[d-1].w===w);
+function dayTitle(n){const p=PLAN[n-1];if(p.type==='learn')return C[n].title;if(p.type==='check')return 'Checkpoint: '+WEEKS[p.w].toLowerCase();if(p.type==='sprint')return 'Fluency sprint '+p.pos;return 'Final challenge'}
+
+function blocksFor(n){const p=PLAN[n-1],w=p.w;
+ const T=p.type==='learn'?(w>=7?{lis:0,talk:15}:(w>=5&&p.pos%2===0)?{lis:5,talk:10}:{lis:15,talk:0}):p.type==='check'?(w<=2?{lis:20,talk:0}:w<=4?{lis:10,talk:10}:{lis:10,talk:15}):{lis:10,talk:30};
+ const td=[T.lis?T.lis+' min of Spanish listening':'',T.talk?T.talk+' min of real conversation':''].filter(Boolean).join(' + ')+'.';
+ const im={id:'immerse',name:T.talk>=30?'Real conversation':'Immersion',min:T.lis+T.talk,desc:td,tgt:T};
+ if(p.type==='learn')return[
+  {id:'review',name:'Warm-up review',min:15,desc:'Recall earlier phrases out loud until every due card is cleared.',cap:50},
+  {id:'shadow',name:'Listen & shadow',min:20,desc:`Hear all ${C[n].ph.length} new phrases and repeat each one aloud 3 times.`},
+  {id:'sayit',name:'Say it',min:15,desc:'See the English, say the Spanish. Repeat until every phrase is “Got it”.'},
+  {id:'listen',name:'Listening lab',min:20,desc:'Audio quiz (8 of 10 to pass) and 3 dictations (70% to pass).',params:{q:10,qp:.8,d:3,dp:.7,pool:'day'}},
+  {id:'dialog',name:'Dialogue',min:20,desc:'Listen to a conversation, then play both roles out loud.'},
+  {id:'speak',name:'Speak freely',min:15,desc:`Answer 4 spoken questions, at least ${SECS[w]} seconds each.`},im];
+ if(p.type==='check')return[
+  {id:'review',name:'Big review',min:20,desc:'Clear every due card (up to 80).',cap:80},
+  {id:'listen',name:'Listening test',min:25,desc:'20 audio questions from this week (80% to pass) and 5 dictations (75%).',params:{q:20,qp:.8,d:5,dp:.75,pool:'week'}},
+  {id:'rp',name:'Role-play marathon',min:25,desc:'Play 3 of this week’s dialogues, saying your lines before you reveal them.',need:3},
+  {id:'speak',name:'Monologue',min:15,desc:'Talk for 2 minutes on each of 2 topics.'},im];
+ const fin=p.type==='final';
+ return[
+  {id:'review',name:'Big review',min:15,desc:'Clear every due card (up to 80).',cap:80},
+  {id:'listen',name:fin?'Final listening exam':'Listening test',min:20,desc:fin?'30 questions from all 8 weeks (85%) and 8 dictations (80%).':'20 questions from all weeks (85%) and 6 dictations (80%).',params:fin?{q:30,qp:.85,d:8,dp:.8,pool:'all'}:{q:20,qp:.85,d:6,dp:.8,pool:'all'}},
+  {id:'rp',name:'Role-play mix',min:20,desc:'Play 3 dialogues from across the course.',need:3},
+  {id:'speak',name:'Monologue',min:fin?25:20,desc:fin?'Talk for 3 minutes on each of 3 topics.':'Talk for 2 minutes on each of 3 topics.'},im]}
+
+function speakItems(n){const p=PLAN[n-1];
+ if(p.type==='learn')return C[n].pr.map(x=>({...x,secs:SECS[p.w]}));
+ if(p.type==='check'){const wp=weekDays(p.w).flatMap(d=>C[d].ph);return TOPICS[p.w].map((t,i)=>({es:'',en:t,secs:120,hints:sshuffle(wp,n*31+i).slice(0,8)}))}
+ const fin=p.type==='final';return sshuffle(ALLTOP,n*13).slice(0,3).map((t,i)=>({es:'',en:t,secs:fin?180:120,hints:sshuffle(ALLPH,n*17+i).slice(0,8)}))}
+const rpList=n=>{const p=PLAN[n-1];return p.type==='check'?weekDays(p.w):sshuffle(CD,n*7).slice(0,6)};
+
+/* ---------- state ---------- */
+const KEY='habla60.v1';
+let S=null;
+try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){S=null}
+if(S&&(!S.days||!S.set||!S.cards))S=null;
+let storeOK=true;try{localStorage.setItem('habla60.t','1');localStorage.removeItem('habla60.t')}catch(e){storeOK=false}
+function save(){if(!S)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){storeOK=false}}
+const rec=n=>S.days[n]||(S.days[n]={b:{},secs:0,lis:0,talk:0,sub:{}});
+function curDay(){for(let n=S.startDay;n<=60;n++){const r=S.days[n];if(!r||!(r.done||r.skip))return n}return 61}
+const mins=n=>{const r=S.days[n];return r?Math.floor(r.secs/60)+(r.lis|0)+(r.talk|0):0};
+const totalMins=()=>Object.keys(S.days).reduce((s,k)=>s+mins(k)+(S.days[k].prev|0),0);
+function streak(){const ds=new Set(Object.values(S.days).map(r=>r.done).filter(Boolean));let d=today(),k=0;if(!ds.has(d))d=addDays(d,-1);while(ds.has(d)){k++;d=addDays(d,-1)}return k}
+function finishDate(){const c=curDay();if(c>60)return null;const base=Object.values(S.days).some(r=>r.done===today())?addDays(today(),1):today();return addDays(base,60-c)}
+const IV=[1,2,4,7,14,30,60];
+function addCards(list,box){list.forEach(p=>{if(!S.cards[p.id])S.cards[p.id]={b:box,due:addDays(today(),IV[box])}})}
+function jumpTo(N){N=Math.max(1,Math.min(60,N|0));if(N<S.startDay)S.startDay=N;
+ for(let n=S.startDay;n<=60;n++){const r=S.days[n];
+  if(n<N){if(!r||!r.done)rec(n).skip=1}
+  else if(r){r.prev=(r.prev|0)+mins(n);r.secs=0;r.lis=0;r.talk=0;r.b={};r.sub={};delete r.done;delete r.skip}}
+ CD.filter(d=>d<N).forEach(d=>addCards(C[d].ph,1));save()}
+function grade(id,g){const c=S.cards[id];if(!c)return;if(g===0){c.b=0;c.due=today()}else{c.b=Math.min(IV.length-1,c.b+g);c.due=addDays(today(),IV[c.b])}}
+function dueIds(cap){const t=today(),ids=Object.keys(S.cards).filter(id=>PH[id]);const byDue=(a,b)=>S.cards[a].due<S.cards[b].due?-1:S.cards[a].due>S.cards[b].due?1:0;let d=ids.filter(id=>S.cards[id].due<=t).sort(byDue);if(!d.length)d=ids.sort(byDue).slice(0,12);return shuffle(d.slice(0,cap))}
+
+/* ---------- speech ---------- */
+const TTS='speechSynthesis' in window;
+let VO=[],speaking=false,sayTok=0,seqTok=0;const keep=[];
+function loadVoices(){if(!TTS)return;try{VO=speechSynthesis.getVoices().filter(v=>/^es([-_]|$)/i.test(v.lang))}catch(e){VO=[]}}
+const rank=v=>(v.localService?4:0)+(/MX|US|419/i.test(v.lang)?2:0)+(/premium|enhanced|natural/i.test(v.name)?1:0);
+const ranked=()=>VO.slice().sort((a,b)=>rank(b)-rank(a));
+function voiceA(){return VO.find(v=>v.voiceURI===S?.set.voice)||ranked()[0]||null}
+function voiceB(){const a=voiceA();return VO.find(v=>v.voiceURI===S?.set.voiceB)||ranked().find(v=>v!==a)||a}
+function say(text,slow,done,who){
+ const tok=++sayTok;
+ if(!TTS){toast('This browser has no speech voices.');if(done)setTimeout(()=>{if(tok===sayTok)done()},600);return}
+ const u=new SpeechSynthesisUtterance(String(text).replace(/[“”"]/g,'').replace(/…/g,', '));
+ const v=who==='B'?voiceB():voiceA();if(v){u.voice=v;u.lang=v.lang}else u.lang='es-MX';
+ const base=S?.set.rate||.95;u.rate=slow?Math.max(.5,base*.7):base;
+ let fired=false;const fin=()=>{if(fired)return;fired=true;if(tok!==sayTok)return;speaking=false;if(done)done()};
+ u.onend=fin;u.onerror=fin;setTimeout(fin,(String(text).length*150)/u.rate+3500);keep.push(u);if(keep.length>12)keep.shift();speaking=true;
+ if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(()=>{if(tok===sayTok)speechSynthesis.speak(u)},70)}else speechSynthesis.speak(u)}
+function hush(){sayTok++;seqTok++;speaking=false;if(TTS)try{speechSynthesis.cancel()}catch(e){}}
+function playSeq(lines,i,slow,onLine,onEnd){const t=seqTok;if(i>=lines.length){onEnd();return}onLine(i);say(lines[i].es,slow,()=>setTimeout(()=>{if(t===seqTok)playSeq(lines,i+1,slow,onLine,onEnd)},380),lines[i].s)}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let recog=null;
+function hear(target,cb){if(!SR){cb({err:'none'});return}hush();let r,got=false;try{r=new SR()}catch(e){cb({err:'none'});return}recog=r;
+ r.lang=voiceA()?.lang||'es-MX';r.interimResults=false;r.maxAlternatives=4;
+ r.onresult=e=>{got=true;const alts=[...e.results[0]].map(x=>x.transcript);let best=alts[0],bs=-1;alts.forEach(t=>{const s=sim(t,target);if(s>bs){bs=s;best=t}});cb({text:best,score:bs})};
+ r.onerror=e=>{if(got)return;got=true;cb({err:e.error})};r.onend=()=>{if(!got){got=true;cb({err:'no-speech'})}};
+ try{r.start()}catch(e){cb({err:'none'})}}
+const micMsg=e=>e==='not-allowed'||e==='service-not-allowed'?'Microphone blocked. Allow it for this app in Chrome’s site settings, or use the keyboard mic.':e==='no-speech'?'Didn’t hear anything. Try again, a little louder.':e==='network'?'This speech check needs internet. Use “Check with keyboard” instead; it works offline.':'This speech check isn’t available here. Use “Check with keyboard” instead.';
+const topLevel=(()=>{try{return window.top===window.self}catch(e){return false}})();
+const android=/Android/i.test(navigator.userAgent),localFile=/^(content|file):$/.test(location.protocol);
+const canRec=!(android&&localFile)&&!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder&&window.isSecureContext&&topLevel);
+const srOK=!!(SR&&window.isSecureContext&&topLevel&&!(android&&localFile));
+let recorder=null,recId=null;const recU={};
+async function toggleRec(id){if(recorder){recorder.stop();return}hush();
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const mr=new MediaRecorder(st),ch=[];
+  mr.ondataavailable=e=>ch.push(e.data);mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());recU[id]=URL.createObjectURL(new Blob(ch,{type:mr.mimeType||'audio/webm'}));recorder=null;recId=null;render();try{new Audio(recU[id]).play()}catch(e){}};
+  mr.start();recorder=mr;recId=id;render()}catch(e){toast('Microphone blocked. Allow it for this app in Chrome’s site settings, then try again.')}}
+
+/* ---------- UI bits ---------- */
+let tab='today',A=null,viewN=null,timerOn=false;
+const playBtns=(t,who)=>`<button class="sm" data-a="tts" data-s="${esc(t)}"${who?` data-who="${who}"`:''}>${I.play}Play</button><button class="sm" data-a="tts" data-slow="1" data-s="${esc(t)}"${who?` data-who="${who}"`:''}>Slow</button>`;
+const bar=(i,n,label)=>`<div class="note">${label}</div><div class="bar"><i style="width:${n?Math.round(i/n*100):0}%"></i></div>`;
+const sub=a=>a.practice?a.res:rec(a.n).sub;
+const ARC=2*Math.PI*40;
+const ring=(m,T)=>`<svg class="ring" viewBox="0 0 100 100" aria-label="${m} of ${T} minutes"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="10"/><circle id="arc" cx="50" cy="50" r="40" fill="none" stroke="#f4b41a" stroke-width="10" stroke-linecap="round" stroke-dasharray="${ARC.toFixed(1)}" stroke-dashoffset="${(ARC*(1-Math.min(1,m/T))).toFixed(1)}" transform="rotate(-90 50 50)"/><text id="arct" x="50" y="57" text-anchor="middle" fill="#fff" font-size="21" font-weight="700">${Math.min(100,Math.round(m/T*100))}%</text></svg>`;
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
+function modal(h){const m=$('#modal');m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true">${h}</div>`;m.hidden=false;const b=m.querySelector('button');if(b)b.focus()}
+const closeModal=()=>{$('#modal').hidden=true};
+const heardBox=a=>!a.heard?'':a.heard.err?`<p class="note mt">${esc(micMsg(a.heard.err))}</p>`:`<p class="heard ${cls(a.heard.score)}">Heard “${esc(a.heard.text)}” · ${pct(a.heard.score)} match</p>`;
+const chkBtns=(id,a)=>(srOK?`<button class="micb ${a.lis?'on':''}" data-a="mic" data-v="${id}">${I.mic}${a.lis?'Listening… tap to stop':'Tap and speak'}</button>`:'')+(a.chk?'':`<button data-a="chkopen">${srOK?'Use keyboard mic':I.mic+'Check with keyboard'}</button>`);
+const chkBox=(id,a)=>!a.chk||a.rev?'':`<label for="say_in" class="note mt">Tap the microphone on your keyboard and say it in Spanish, then tap Check. Spanish needs to be on in your keyboard’s voice typing languages.</label><div class="dict"><input id="say_in" lang="es" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" data-id="${id}"><button data-a="chk" data-v="${id}">Check</button></div>`;
+const recBtns=id=>canRec?`<button class="sm" data-a="rec" data-v="${id}">${recId===id?I.stop+'Stop':I.rec+'Record'}</button>`:'';
+const finishCard=(t,m)=>`<div class="card big center"><div class="score">${I.check.replace('<svg','<svg style="width:64px;height:64px;color:var(--co2)"')}</div><h3>${t}</h3><p>${m}</p><div class="row c"><button class="pri" data-a="back">Back to today’s goals</button></div></div>`;
+
+/* ---------- views ---------- */
+function render(){const app=$('#app');
+ if(!S)app.innerHTML=onboardV();else if(A)app.innerHTML=blockV();else if(tab==='today')app.innerHTML=todayV(viewN||curDay());else if(tab==='plan')app.innerHTML=planV();else if(tab==='book')app.innerHTML=bookV();else app.innerHTML=setV();
+ document.querySelectorAll('#nav button').forEach(b=>{if(b.dataset.v===tab&&!A&&S)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ $('#nav').hidden=!S}
+
+function onboardV(){return `<section class="hero">${TILE}<div class="wrap"><div class="kick">Spanish · speaking and listening</div><h1>Conversational Spanish in 60 days</h1><p class="lede">Two hours a day. Each day has goals you must reach before the next one unlocks: review, shadowing, speaking drills, listening tests, role-plays and, later, real conversations.</p><div class="row"><button class="acc go" data-a="begin" data-v="1">I’m new to Spanish: start Day 1</button><button class="ghostw" data-a="begin" data-v="8">I know greetings, numbers and ser/estar: start Day 8</button></div></div></section>
+<section class="wrap"><div class="card mt"><h3>Check the voice</h3><p>Audio comes from your device’s built-in Spanish voices, so lessons work without internet.</p><div class="row"><button data-a="tts" data-s="¡Hola! Vamos a aprender español juntos.">${I.play}Play a test sentence</button></div>${TTS&&!VO.length?'<p class="note mt">No Spanish voice detected yet. If the test is silent, add a Spanish voice in your device’s text-to-speech or Spoken Content settings.</p>':''}</div>
+<div class="card"><h3>Continuing from another device?</h3><p class="note">Best: paste the backup code from Settings on your other device. It brings over your exact day, scores and review schedule.</p><label for="im0">Backup code</label><textarea id="im0" rows="3"></textarea><div class="row"><button class="pri" data-a="import" data-v="im0">Restore progress</button></div><p class="note mt">No code with you? Pick the day you’re on. Earlier days count as done elsewhere and their phrases go into your review deck.</p><label for="sd">Start on</label><select id="sd">${dayOpts(1)}</select><div class="row"><button data-a="beginsel">Start on this day</button></div></div></section>`}
+const dayOpts=sel=>PLAN.map(p=>`<option value="${p.n}" ${p.n===sel?'selected':''}>Day ${p.n} · ${esc(dayTitle(p.n))}</option>`).join('');
+
+function todayV(n){if(n>60)return allDoneV();
+ const p=PLAN[n-1],r=rec(n),bl=blocksFor(n),c=C[n],cur=curDay(),T=S.set.target,m=mins(n),nd=bl.filter(b=>r.b[b.id]).length,next=bl.find(b=>!r.b[b.id]),isCur=n===cur;
+ const wkLabel=p.w<9?`Week ${p.w} · ${WEEKS[p.w]}`:WEEKS[9];
+ let h=`<section class="hero">${TILE}<div class="wrap"><div class="kick">${wkLabel} · Day ${n} of 60</div><h1>${esc(dayTitle(n))}</h1>${c?`<div class="chips">${c.pattern.split('·').map(x=>`<span class="chip">${esc(x.trim())}</span>`).join('')}</div>`:''}
+ <div class="hrow">${ring(m,T)}<div><div class="hstat"><b>${nd}</b> of ${bl.length} goals done</div><div class="hstat"><b data-time>${m}</b> of ${T} minutes</div>${r.done?`<div class="hstat">Completed ${fmtDate(r.done)}</div>`:`<div class="hstat">${streak()}-day streak</div>`}</div></div>
+ ${isCur&&next?`<button class="acc go" data-a="open" data-v="${next.id}">${nd?'Continue':'Start'}: ${esc(next.name)}</button>`:''}
+ ${isCur&&!next&&!r.done?`<p class="hnote">Every goal is met. ${Math.max(0,T-m)} more minutes to unlock Day ${n+1}. Keep going with extra practice below.</p>`:''}</div></section><section class="wrap">`;
+ if(!isCur)h+=`<div class="banner"><span>${r.done?`You finished this day on ${fmtDate(r.done)}. Everything here is practice now.`:(r.skip||n<S.startDay)?'You moved past this day (done on another device, or skipped). Everything here is practice.':'This day is locked.'}</span><button class="pri sm" data-a="day" data-v="${cur}">Go to Day ${Math.min(cur,60)}</button></div>`;
+ if(!storeOK)h+=`<p class="warn">This browser view can’t save progress, so it will be lost when you close it. Copy your backup code from Settings before you leave.</p>`;
+ if(TTS&&!VO.length)h+=`<p class="warn">No Spanish voice found yet. If audio is silent, add a Spanish voice in your device’s text-to-speech settings.</p>`;
+ h+=`<h2 class="sec">${r.done?'Goals':'Today’s goals'}</h2><div>${bl.map(b=>{const ok=r.b[b.id],nx=isCur&&b===next;return `<button class="goal ${ok?'ok':''} ${nx?'next':''}" data-a="open" data-v="${b.id}" ${n>cur?'disabled':''}><span class="dot">${ok?I.check:''}</span><span class="gt"><b>${esc(b.name)}</b><small>${esc(b.desc)}</small></span><span class="gm">${b.min} min</span></button>`}).join('')}
+ <div class="goal ${m>=T?'ok':''}"><span class="dot">${m>=T?I.check:''}</span><span class="gt"><b>Study time</b><small>${T} minutes: time active in the app plus logged immersion.</small></span><span class="gm"><span data-time>${m}</span> / ${T}</span></div></div>`;
+ if(c)h+=`<div class="tip"><div class="kick">The pattern</div><p>${esc(c.tip)}</p></div>`;
+ h+=`<h2 class="sec">Extra practice</h2><p class="note">Counts toward your study time. Nothing here changes your goals.</p><div class="xp"><button data-a="extra" data-v="listen">${I.play}Listening quiz, all phrases so far</button><button data-a="extra" data-v="rp">Random role-play</button><button data-a="extra" data-v="review">Review 20 learned phrases</button></div>`;
+ const wd=PLAN.filter(x=>x.w===p.w);h+=`<h2 class="sec">${p.w<9?'This week':'Final sprint'}</h2><div class="wk">${wd.map(x=>tileD(x.n,cur)).join('')}</div></section>`;
+ return h}
+
+function tileD(n,cur){const r=S.days[n],st=r&&r.done?'ok':n===cur?'cur':(n<S.startDay||(r&&r.skip))?'skip':'';const lk=n>cur;return `<button class="dt ${st}" data-a="day" data-v="${n}" ${lk?'disabled':''} aria-label="Day ${n}: ${esc(dayTitle(n))}"><b>${n}</b><small>${esc(dayTitle(n))}</small></button>`}
+
+function allDoneV(){return `<section class="hero">${TILE}<div class="wrap"><div class="kick">60 of 60</div><h1>¡Lo lograste! All 60 days done.</h1><p class="lede">${(totalMins()/60).toFixed(0)} hours of practice and ${Object.keys(S.cards).length} phrases in your deck. Keep one conversation a day going and keep reviewing so nothing fades.</p></div></section><section class="wrap"><div class="xp mt"><button data-a="extra" data-v="listen">${I.play}Listening quiz</button><button data-a="extra" data-v="rp">Random role-play</button><button data-a="extra" data-v="review">Review 20 phrases</button></div></section>`}
+
+function planV(){const cur=curDay(),fd=finishDate();
+ let h=`<section class="hero slim">${TILE}<div class="wrap"><div class="kick">Your 60-day plan</div><h1>${cur>60?'Plan complete':'On pace to finish '+fmtDate(fd)}</h1><div class="stats">${[[Math.min(cur,60)+' / 60','current day'],[streak(),'day streak'],[Object.keys(S.cards).length,'phrases learned'],[(totalMins()/60).toFixed(1),'hours practiced']].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('')}</div></div></section><section class="wrap">`;
+ for(let w=1;w<=9;w++){const ds=PLAN.filter(x=>x.w===w);h+=`<div class="wh"><h3>${w<9?'Week '+w+': ':''}${WEEKS[w]}</h3><span class="note">Days ${ds[0].n}–${ds[ds.length-1].n}</span></div><div class="days">${ds.map(x=>tileD(x.n,cur)).join('')}</div>`}
+ h+=`<p class="note mt">Continuing from another device, or want to redo a day? Use Settings → Go to a specific day.</p><h2 class="sec">How the 2 hours work</h2><ul class="method"><li><b>Review</b> uses spaced repetition: phrases come back after 1, 2, 4, 7, 14 and 30 days, so you recall them just before you’d forget.</li><li><b>Shadowing</b> trains your mouth: copying rhythm and melody aloud is what makes your Spanish understandable.</li><li><b>Say it</b> forces production from English, the skill a real conversation demands.</li><li><b>Listening lab</b> is audio first, with no reading, so your ear does the work.</li><li><b>Role-play and Speak freely</b> rehearse real exchanges against a timer, so you get used to talking without stopping.</li><li><b>Immersion</b> moves you from learner audio to real people: first conversation on Day 21, then several a week from Week 5, and daily from Week 7.</li></ul>
+ <div class="tip"><div class="kick">What to expect</div><p>Sixty days at two hours a day is about 120 hours. That’s enough for everyday conversations at a learner’s pace: introductions, ordering, directions, small talk, stories about your week, and handling problems. Fast native speech between friends will still be hard. The daily conversations in Weeks 7–8 are what start to close that gap.</p></div></section>`;
+ return h}
+
+function bookV(){return `<section class="wrap"><h1 class="pg">Phrasebook</h1><label for="q">Search unlocked phrases</label><input id="q" type="search" placeholder="Spanish or English" autocomplete="off"><div id="bl">${bookList('')}</div></section>`}
+function bookList(q){const cur=Math.min(curDay(),60),qq=norm(q);let out='';CD.filter(d=>d<=cur).forEach(d=>{const ph=C[d].ph.filter(p=>!qq||norm(p.es+' '+p.en).includes(qq));if(ph.length)out+=`<h3 class="dh">Day ${d} · ${esc(C[d].title)}</h3>`+ph.map(p=>`<div class="hint"><button class="sm icon" data-a="tts" data-s="${esc(p.es)}" aria-label="Play ${esc(p.es)}">${I.play}</button><span>${esc(p.es)}<small>${esc(p.en)}</small></span></div>`).join('')});return out||'<p class="note mt">No matches yet. Phrases appear here as you unlock days.</p>'}
+
+function setV(){const a=voiceA(),b=voiceB();
+ const opts=sel=>VO.map(v=>`<option value="${esc(v.voiceURI)}" ${v===sel?'selected':''}>${esc(v.name)} · ${esc(v.lang)}${v.localService?' · offline':''}</option>`).join('');
+ return `<section class="wrap"><h1 class="pg">Settings</h1>
+<div class="card"><h3>Voice</h3>${VO.length?`<label for="sv">Main voice</label><select id="sv">${opts(a)}</select><label for="sv2">Second voice for dialogues</label><select id="sv2">${opts(b)}</select><p class="note mt">Voices marked offline work without internet. Mexican or US Spanish voices match this course best.</p>`:`<p class="warn">No Spanish voice found on this device. Add one in your device’s text-to-speech or Spoken Content settings, then reopen this page.</p>`}
+<label for="sr">Normal speed: <span id="srv">${S.set.rate.toFixed(2)}×</span></label><input id="sr" type="range" min="0.6" max="1.2" step="0.05" value="${S.set.rate}"><div class="row"><button data-a="tts" data-s="Hola, ¿cómo estás? Vamos a practicar español todos los días.">${I.play}Test voice</button></div></div>
+<div class="card"><h3>Daily study time</h3><label for="tg">Minutes needed to unlock the next day</label><select id="tg">${[60,75,90,105,120,135,150,180].map(x=>`<option value="${x}" ${x===S.set.target?'selected':''}>${x} minutes</option>`).join('')}</select><p class="note mt">Time counts while you’re active in the app (it pauses after 5 idle minutes), plus the immersion minutes you log.</p></div>
+<div class="card"><h3>Go to a specific day</h3><p class="note">Use this to continue where you left off on another device, to jump ahead, or to go back and redo days. Moving forward marks the days in between as done elsewhere and adds their phrases to your review deck. Moving back resets those days so you can redo their goals; your deck and total hours stay.</p><label for="jd">Day</label><select id="jd">${dayOpts(Math.min(curDay(),60))}</select><div class="row"><button class="pri" data-a="jump">Go to this day</button></div></div>
+<div class="card"><h3>Backup and move devices</h3><p class="note">Progress is saved in this browser only. Before switching devices (for example from the Claude app to the downloaded file), copy this code and paste it into the other one. It carries your exact day, scores and review schedule. Restoring replaces whatever is on that device.</p><label for="ex">Your backup code</label><textarea id="ex" rows="3" readonly>${esc(exportCode())}</textarea><div class="row"><button data-a="copy">Copy code</button></div><label for="im">Restore from a code</label><textarea id="im" rows="3" placeholder="Paste a backup code"></textarea><div class="row"><button class="pri" data-a="import" data-v="im">Restore</button></div>${storeOK?'':'<p class="warn">This browser is blocking storage, so progress won’t survive a reload. Copy your backup code often.</p>'}</div>
+<div class="card"><h3>Start over</h3><p class="note">Deletes all progress in this browser.</p><div class="row"><button class="danger" data-a="reset">Reset all progress</button></div></div></section>`}
+const exportCode=()=>'HABLA1:'+btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+
+/* ---------- activities ---------- */
+function openBlock(n,id,extra){hush();const bl=extra||blocksFor(n).find(b=>b.id===id);if(!bl)return;const r=rec(n);
+ const a={n,id:bl.id,bl,practice:!!extra||!!r.done||!!r.skip||n<S.startDay,res:{},i:0,rev:false,heard:null};
+ if(a.id==='review'){a.q=extra?shuffle(Object.keys(S.cards).filter(id=>PH[id])).slice(0,20):dueIds(bl.cap||50);if(!a.q.length)a.primer=true;a.modes={};a.q.forEach(k=>a.modes[k]=Math.random()<.4?'listen':'say')}
+ if(a.id==='sayit')a.q=shuffle(C[n].ph.map(p=>p.id));
+ if(a.id==='speak'){a.items=speakItems(n);const d=r.sub.pr||[];const f=a.items.findIndex((x,i)=>!d.includes(i));a.i=f<0?0:f;a.t={acc:0,st:0}}
+ if(a.id==='rp'){a.list=extra?shuffle(CD.filter(d=>d<=Math.min(curDay(),56))).slice(0,6):rpList(n);a.me='B'}
+ if(a.id==='dialog')a.showEs=!!(r.sub.dl&&r.sub.dl.l);
+ A=a;render();window.scrollTo(0,0);autoplay()}
+function autoplay(){const a=A;if(!a)return;
+ if(a.id==='review'&&!a.primer&&a.i<a.q.length&&a.modes[a.q[a.i]]==='listen'&&!a.rev)say(PH[a.q[a.i]].es);
+ if(a.id==='speak'){const it=a.items[a.i];if(it&&it.es&&!a.t.st&&!a.shown)say(it.es)}
+ if(a.qz&&!a.qz.end&&a.qz.pick==null)say(a.qz.items[a.qz.i].p.es);
+ if(a.dc&&!a.dc.end&&!a.dc.chk)say(a.dc.items[a.dc.i].es)}
+function markDone(id){const a=A;if(!a||a.practice)return;const r=rec(a.n);if(r.b[id])return;r.b[id]=1;save();toast('Goal met: '+a.bl.name);checkDone(a.n)}
+function checkDone(n){if(!S||n!==curDay())return;const r=rec(n);if(r.done)return;if(blocksFor(n).every(b=>r.b[b.id])&&mins(n)>=S.set.target){r.done=today();save();celebrate(n)}}
+function celebrate(n){modal(`<div class="kick">Day ${n} complete</div><h2>¡Muy bien!</h2><p>${mins(n)} minutes today · ${streak()}-day streak · ${Object.keys(S.cards).length} phrases in your deck.</p><p>${n<60?`Day ${n+1} is unlocked: <b>${esc(dayTitle(n+1))}</b>.`:'You finished the whole plan.'}</p><div class="row"><button class="pri wide" data-a="mclose" data-v="home">Continue</button></div>`)}
+
+function blockV(){const a=A,done=!a.practice&&rec(a.n).b[a.id];
+ return `<div class="bhead"><div class="wrap"><button class="ghost" data-a="back">‹ Back</button><div class="kick">${a.practice?'Practice':'Day '+a.n+' · about '+a.bl.min+' min'}</div><h2>${esc(a.bl.name)}</h2>${done?`<div class="row"><span class="pill ok">${I.check}Goal met</span></div>`:''}</div></div><div class="wrap bbody">${(B[a.id]||(()=>''))(a)}</div>`}
+const B={};
+
+B.review=a=>{if(a.primer)return primerV(a);const n=a.q.length;
+ if(a.i>=n)return finishCard('Review complete',a.practice?'Nice extra round.':'Every due card is cleared for today.');
+ const id=a.q[a.i],p=PH[id],L=a.modes[id]==='listen';
+ return `<p class="lead">${L?'Listen and say what it means.':'Say the Spanish out loud before you reveal it.'}</p>`+bar(a.i,n,`Card ${a.i+1} of ${n}`)+`<div class="card big">${L?`<div class="kick">What does it mean?</div><div class="row">${playBtns(p.es)}</div>${a.rev?`<div class="es mt">${esc(p.es)}</div><div class="en">${esc(p.en)}</div>`:''}`:`<div class="kick">Say it in Spanish</div><div class="en">${esc(p.en)}</div>${a.rev?`<div class="es mt">${esc(p.es)}</div><div class="row">${playBtns(p.es)}</div>`:chkBox(id,a)}`}${heardBox(a)}</div>`+
+ (a.rev?`<div class="row"><button class="wide" data-a="g" data-v="0">Again</button><button class="pri wide" data-a="g" data-v="1">Good</button><button class="wide" data-a="g" data-v="2">Easy</button></div><p class="note">Again brings it back this session. Good and Easy push it further out.</p>`:`<div class="row">${!L?chkBtns(id,a):''}<button class="${srOK&&!L?'':'pri '}wide" data-a="reveal">${L?'Show meaning':'Reveal answer'}</button></div>`)};
+
+function primerV(a){const s=sub(a),pm=s.pm||(s.pm=[]);
+ return `<p class="lead">Nothing to review yet, so spend this warm-up on Spanish sounds. Tap each example, then say it after the voice. Spanish vowels never change, so once you have these five you can read anything aloud.</p>${bar(pm.length,SOUNDS.length,`${pm.length} of ${SOUNDS.length} sounds`)}<div class="card">${SOUNDS.map((x,i)=>`<div class="snd ${pm.includes(i)?'ok':''}"><span><b>${esc(x[0])}</b><small class="note">${esc(x[1])}</small></span><button class="sm" data-a="pm" data-v="${i}">${I.play}${esc(x[2])}</button></div>`).join('')}</div>`}
+
+B.shadow=a=>{const s=sub(a),sh=s.sh||(s.sh={}),ph=C[a.n].ph,dn=ph.filter(p=>(sh[p.id]|0)>=3).length;
+ return `<p class="lead">For each phrase, play it, then repeat it out loud three times. Copy the rhythm and melody, not just the words. Start with Slow, then switch to normal speed.${canRec?' Record yourself: it plays back when you stop, so you can compare with the voice.':''}</p>${bar(dn,ph.length,`${dn} of ${ph.length} phrases shadowed`)}${ph.map(p=>{const k=Math.min(3,sh[p.id]|0);return `<div class="card ${k>=3?'done':''}"><div class="es">${esc(p.es)}</div><div class="en">${esc(p.en)}</div><div class="row">${playBtns(p.es)}${recBtns(p.id)}${recU[p.id]?`<button class="sm" data-a="pb" data-v="${p.id}">${I.play}Me</button>`:''}<button class="sm ${k<3?'pri':''}" data-a="rep" data-v="${p.id}" ${k>=3?'disabled':''} aria-label="Mark one repetition">Said it ${'●'.repeat(k)}${'○'.repeat(3-k)}</button></div></div>`}).join('')}`};
+
+B.sayit=a=>{const n=a.q.length;if(a.i>=n)return finishCard('All phrases stick','They’re in your review deck now and will come back tomorrow.');
+ const id=a.q[a.i],p=PH[id];
+ return `<p class="lead">Read the English, say the Spanish out loud, then reveal. Mark “Again” if you hesitated; it comes back until you get it.</p>`+bar(a.i,n,`${a.i} of ${n} done`)+`<div class="card big"><div class="kick">Say it in Spanish</div><div class="en">${esc(p.en)}</div>${a.rev?`<div class="es mt">${esc(p.es)}</div><div class="row">${playBtns(p.es)}</div>`:chkBox(id,a)}${heardBox(a)}</div>`+
+ (a.rev?`<div class="row"><button class="wide" data-a="g" data-v="0">Again</button><button class="pri wide" data-a="g" data-v="1">Got it</button></div>`:`<div class="row">${chkBtns(id,a)}<button class="${srOK?'':'pri '}wide" data-a="reveal">Reveal answer</button></div>`)};
+
+function pools(n,pool){const p=PLAN[n-1];
+ if(pool==='day')return{focus:C[n].ph,others:ALLPH.filter(x=>x.n<n)};
+ if(pool==='week'){const f=weekDays(p.w).flatMap(d=>C[d].ph);return{focus:f,others:ALLPH.filter(x=>x.n<f[0].n)}}
+ const L=ALLPH.filter(x=>x.n<=n);return{focus:L.length?L:C[CD[0]].ph,others:[]}}
+function makeQuiz(focus,others,count){const pick=shuffle(focus).slice(0,Math.ceil(count*.6));const pool=shuffle(others.concat(focus).filter(p=>!pick.includes(p)));while(pick.length<count&&pool.length)pick.push(pool.pop());
+ return shuffle(pick).map(p=>{const d=shuffle(ALLPH.filter(x=>x.en!==p.en)).slice(0,3);return{p,opts:shuffle([p,...d])}})}
+const dictable=p=>!/[\/"“]/.test(p.es)&&p.es.length<=70&&p.es.split(',').length<4;
+function listenCheck(a){const P=a.bl.params,R=sub(a);if((R.quiz||0)>=P.qp&&(R.dict||0)>=P.dp)markDone('listen')}
+
+B.listen=a=>{const P=a.bl.params,R=sub(a);if(a.qz)return quizV(a,P);if(a.dc)return dictV(a,P);
+ const q=R.quiz,d=R.dict,okq=(q||0)>=P.qp,okd=(d||0)>=P.dp;
+ return `<p class="lead">Audio first, no reading. Use Slow as often as you need.</p>
+ <div class="card"><h3>Audio quiz</h3><p>${P.q} questions. Hear a phrase and pick its meaning. Pass mark: ${pct(P.qp)}.</p><div class="row">${q!=null?`<span class="pill ${okq?'ok':''}">${okq?I.check:''}Best ${pct(q)}</span>`:''}<button class="${okq?'':'pri'}" data-a="qstart">${q!=null?'New quiz':'Start quiz'}</button></div></div>
+ <div class="card"><h3>Dictation</h3><p>${P.d} sentences. Type exactly what you hear. Accents, ñ and punctuation don’t count. Pass mark: ${pct(P.dp)} average.</p><div class="row">${d!=null?`<span class="pill ${okd?'ok':''}">${okd?I.check:''}Best ${pct(d)}</span>`:''}<button class="${okd?'':'pri'}" data-a="dstart">${d!=null?'New dictation':'Start dictation'}</button></div></div>`};
+function quizV(a,P){const z=a.qz,N=z.items.length;
+ if(z.end){const s=z.right/N,ok=s>=P.qp;return `<div class="card big center"><div class="kick">Quiz result</div><div class="score">${z.right} / ${N}</div><p>${ok?'Passed.':'Not yet. You need '+pct(P.qp)+'. A fresh set is ready.'}</p><div class="row c"><button data-a="lmenu">Back to the lab</button>${ok?'':'<button class="pri" data-a="qstart">Try again</button>'}</div></div>`}
+ const it=z.items[z.i];
+ return bar(z.i,N,`Question ${z.i+1} of ${N} · ${z.right} correct`)+`<div class="card big"><div class="kick">What does it mean?</div><div class="row">${playBtns(it.p.es)}</div>${z.pick!=null?`<div class="es mt">${esc(it.p.es)}</div>`:''}</div><div class="opts">${it.opts.map((o,k)=>`<button class="opt ${z.pick!=null?(o===it.p?'right':k===z.pick?'wrong':''):''}" data-a="qpick" data-v="${k}" ${z.pick!=null?'disabled':''}>${esc(o.en)}</button>`).join('')}</div>${z.pick!=null?`<div class="row"><button class="pri wide" data-a="qnext">${z.i+1<N?'Next':'See result'}</button></div>`:''}`}
+function dictV(a,P){const z=a.dc,N=z.items.length;
+ if(z.end){const s=avg(z.sc),ok=s>=P.dp;return `<div class="card big center"><div class="kick">Dictation result</div><div class="score">${pct(s)}</div><p>${ok?'Passed.':'Not yet. You need '+pct(P.dp)+'. Try a fresh set.'}</p><div class="row c"><button data-a="lmenu">Back to the lab</button>${ok?'':'<button class="pri" data-a="dstart">Try again</button>'}</div></div>`}
+ const p=z.items[z.i];
+ return bar(z.i,N,`Sentence ${z.i+1} of ${N}`)+`<div class="card big"><div class="kick">Type what you hear</div><div class="row">${playBtns(p.es)}</div><label for="dictIn">Your answer</label><textarea id="dictIn" rows="2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" ${z.chk?'disabled':''}>${esc(z.val||'')}</textarea>${z.chk?`<div class="mt"><div class="es">${esc(p.es)}</div><div class="en">${esc(p.en)}</div><p class="heard ${cls(z.last)}">${pct(z.last)} match</p></div>`:''}</div><div class="row">${z.chk?`<button class="pri wide" data-a="dnext">${z.i+1<N?'Next':'See result'}</button>`:`<button class="pri wide" data-a="dcheck">Check</button>`}</div>`}
+
+function dialogCheck(a){const s=sub(a).dl||{};if(s.l&&s.a&&s.b)markDone('dialog')}
+B.dialog=a=>{if(a.rp)return rpV(a);const D=C[a.n].dl,s=sub(a).dl||(sub(a).dl={});
+ const st=(k,l)=>`<span class="pill ${s[k]?'ok':''}">${s[k]?I.check:''}${l}</span>`;
+ return `<div class="row" style="margin-top:0">${st('l','Listened')}${st('b','Played B')}${st('a','Played A')}</div>
+ <div class="card"><h3>1. Listen first</h3><p>Play the whole conversation before reading anything. Then show the transcript and play it again.</p><div class="row"><button class="pri" data-a="dplay">${I.play}Play conversation</button><button data-a="dplay" data-v="slow">Slow</button><button class="sm" data-a="dtog" data-v="es">${a.showEs?'Hide':'Show'} Spanish</button><button class="sm" data-a="dtog" data-v="en">${a.showEn?'Hide':'Show'} English</button></div>
+ <div class="mt">${D.map((l,i)=>`<div class="ln" id="ln${i}"><b>${l.s}</b><div>${a.showEs?`<div class="es s">${esc(l.es)}</div>`:'<div class="blur">· · · · · · · ·</div>'}${a.showEn?`<div class="en">${esc(l.en)}</div>`:''}</div></div>`).join('')}</div></div>
+ <div class="card"><h3>2. Role-play both parts</h3><p>The app speaks one side. You say the other side out loud from the English hint, then reveal to check.</p><div class="row"><button class="${s.b?'':'pri'}" data-a="rpgo" data-v="B">${s.b?I.check:''}Play as B</button><button class="${s.b&&!s.a?'pri':''}" data-a="rpgo" data-v="A">${s.a?I.check:''}Play as A</button></div></div>`};
+function rpStep(){const a=A,z=a&&a.rp;if(!z)return;const l=z.lines[z.i];if(!l){rpEnd();return}render();
+ if(l.s!==z.me)say(l.es,false,()=>{if(A!==a||a.rp!==z)return;z.i++;setTimeout(()=>{if(A===a&&a.rp===z)rpStep()},300)},l.s)}
+function rpEnd(){const a=A,z=a.rp,s=sub(a);
+ if(a.id==='dialog'){const dl=s.dl||(s.dl={});dl[z.me==='B'?'b':'a']=1;a.rp=null;save();toast('Role-play done');dialogCheck(a)}
+ else{const done=s.rp||(s.rp=[]);if(!done.includes(z.d))done.push(z.d);a.rp=null;save();const need=a.bl.need||3;toast(`Role-play done (${Math.min(done.length,need)} of ${need})`);if(done.length>=need)markDone('rp')}
+ render();window.scrollTo(0,0)}
+function rpV(a){const z=a.rp,L=z.lines,cur=L[z.i];
+ const rows=L.slice(0,z.i+1).map((l,k)=>{const mine=l.s===z.me,on=k===z.i;
+  if(mine&&on&&!z.rev)return `<div class="bub me on"><b>You (${l.s})</b><div class="kick">Say this in Spanish:</div><div class="en big2">${esc(l.en)}</div></div>`;
+  return `<div class="bub ${mine?'me':''} ${on?'on':''}"><b>${mine?'You ('+l.s+')':l.s}</b><div class="es s">${esc(l.es)}</div>${mine||a.showEn?`<div class="en">${esc(l.en)}</div>`:''}</div>`}).join('');
+ let ctl='';if(cur){if(cur.s!==z.me)ctl=`<div class="row"><button data-a="rpstep">${I.play}Replay line</button><button data-a="rpskip">Skip</button></div>`;
+  else ctl=z.rev?`<div class="row">${playBtns(cur.es,cur.s)}<button class="pri wide" data-a="rpnext">Next line</button></div>`:`<div class="row"><button class="pri wide" data-a="rprev">I said it: reveal</button></div>`}
+ return `<div class="row" style="margin-top:0"><button class="ghost" data-a="rpquit">‹ Leave role-play</button><span class="pill">${esc(C[z.d].title)} · you are ${z.me}</span></div><div class="chat">${rows}</div>${ctl}`}
+B.rp=a=>{if(a.rp)return rpV(a);const s=sub(a),done=s.rp||[],need=a.bl.need||3,k=Math.min(done.length,need);
+ return `<p class="lead">Pick ${need} conversations. Say your lines before revealing them: this is your fluency check.</p>${bar(k,need,`${k} of ${need} done`)}<div class="row"><span class="note">Your role</span><button class="${a.me==='B'?'pri':''}" data-a="rpme" data-v="B">B</button><button class="${a.me==='A'?'pri':''}" data-a="rpme" data-v="A">A</button></div>${a.list.map(d=>`<button class="pick ${done.includes(d)?'ok':''}" data-a="rpgo" data-v="${a.me}" data-d="${d}"><span><b>${esc(C[d].title)}</b><small>Day ${d} · ${C[d].dl.length} lines</small></span>${done.includes(d)?I.check:'›'}</button>`).join('')}`};
+
+const spEl=a=>a.t.acc+(a.t.st?(Date.now()-a.t.st)/1000:0);
+B.speak=a=>{const s=sub(a),done=s.pr||(s.pr=[]),it=a.items[a.i],N=a.items.length,el=spEl(a),ok=el>=it.secs||a.shown;
+ const nav=`<div class="row" style="margin-top:0">${a.items.map((x,k)=>`<button class="sq ${k===a.i?'cur':''} ${done.includes(k)?'ok':''}" data-a="spgo" data-v="${k}" aria-label="Item ${k+1}">${done.includes(k)?I.check:k+1}</button>`).join('')}</div>`;
+ const q=it.es?`<div class="kick">They ask you</div><div class="row">${playBtns(it.es)}<button class="sm" data-a="sptx">${a.tx?'Hide':'Show'} text</button></div>${a.tx?`<div class="es mt">${esc(it.es)}</div><div class="en">${esc(it.en)}</div>`:''}`:it.hints?`<div class="kick">Talk about</div><div class="en big2">${esc(it.en)}</div>`:`<div class="kick">Situation</div><div class="en big2">${esc(it.en)}</div>`;
+ return nav+`<div class="card big">${q}<div class="tmr" id="tmr">${fmtT(el)}</div><p class="note center">Speak out loud for at least ${it.secs>=120?it.secs/60+' minutes':it.secs+' seconds'}.${it.hints?' Use the phrases below as stepping stones.':' Add a reason, a detail or a question back.'}</p><div class="row c">${a.t.st?`<button data-a="spstop">Pause</button>`:`<button class="${ok?'':'pri'}" data-a="spstart">${el>0?'Resume':'Start speaking'}</button>`}<button class="${ok?'pri':''}" id="spDone" data-a="spdone" ${ok?'':'disabled'}>${done.includes(a.i)?'Answered':'Done'}</button></div></div>`+
+ (a.shown&&it.a?`<div class="card"><div class="kick">One possible answer</div><div class="es s">${esc(it.a)}</div><div class="row">${playBtns(it.a)}</div></div>`:'')+
+ (it.hints?`<div class="card"><div class="kick">Useful phrases</div>${it.hints.map(p=>`<div class="hint"><button class="sm icon" data-a="tts" data-s="${esc(p.es)}" aria-label="Play">${I.play}</button><span>${esc(p.es)}<small>${esc(p.en)}</small></span></div>`).join('')}</div>`:'')+
+ (a.shown?`<div class="row"><button class="pri wide" data-a="spnext">${done.length>=N?'Finish':'Next'}</button></div>`:'')};
+
+B.immerse=a=>{const r=rec(a.n),T=a.bl.tgt,w=PLAN[a.n-1].w;
+ const ctr=(k,l,t)=>`<div class="card"><div class="ctr"><div><h3>${l}</h3><span class="note">${t?'Goal: '+t+' min':'Optional today'}</span></div><div class="big3"><span id="c_${k}">${r[k]|0}</span> min</div></div><div class="row">${[-5,5,10,15].map(x=>`<button class="${x>0?'':'sm'}" data-a="imm" data-v="${k}:${x}" aria-label="${x>0?'Add':'Remove'} ${Math.abs(x)} minutes">${x>0?'+':'−'}${Math.abs(x)}</button>`).join('')}</div></div>`;
+ return `<p class="lead">Spanish from the real world. Log your minutes here; they count toward today’s ${S.set.target}.</p><div class="card"><div class="kick">Ideas for this stage</div><ul>${imm(w).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>${ctr('lis','Listening',T.lis)}${ctr('talk','Real conversation',T.talk)}${T.talk?'<p class="note">A tutor, an exchange partner, a coworker or someone at a local business all count. Book sessions a day ahead so this never blocks you.</p>':''}`};
+
+/* ---------- actions ---------- */
+const ACT={
+ tab:v=>{hush();A=null;viewN=null;tab=v;render();window.scrollTo(0,0)},
+ day:v=>{hush();A=null;tab='today';viewN=+v===curDay()?null:+v;render();window.scrollTo(0,0)},
+ begin:v=>{S={v:1,start:today(),startDay:+v,days:{},cards:{},set:{rate:.95,voice:'',voiceB:'',target:120}};CD.filter(d=>d<+v).forEach(d=>addCards(C[d].ph,1));save();render();window.scrollTo(0,0)},
+ open:v=>openBlock(viewN||curDay(),v),
+ beginsel:()=>{const N=+$('#sd').value;ACT.begin(N)},
+ jump:()=>{const N=+$('#jd').value,cur=curDay();if(N===cur){toast(`You’re already on Day ${N}`);return}
+  const msg=N>cur?`Days ${cur===N-1?cur:cur+'–'+(N-1)} will count as done elsewhere, and their phrases go into your review deck. You can still open them for practice.`:`Day ${N} becomes your current day. Days ${N}–${Math.min(cur,60)} reset so you can redo their goals. Your review deck and total hours stay.`;
+  modal(`<div class="kick">Go to a specific day</div><h2>Day ${N}</h2><p><b>${esc(dayTitle(N))}</b></p><p>${msg}</p><div class="row"><button class="wide" data-a="mclose">Cancel</button><button class="pri wide" data-a="jump2" data-v="${N}">Go to Day ${N}</button></div>`)},
+ jump2:v=>{closeModal();hush();jumpTo(+v);A=null;tab='today';viewN=null;render();window.scrollTo(0,0);toast(`You’re on Day ${v}`)},
+ extra:v=>{const n=Math.min(curDay(),60);const ex={listen:{id:'listen',name:'Extra listening',min:10,params:{q:10,qp:.8,d:3,dp:.7,pool:'all'}},rp:{id:'rp',name:'Random role-play',min:10,need:3},review:{id:'review',name:'Extra review',min:10}}[v];openBlock(n,v,ex)},
+ back:()=>{hush();if(recorder)recorder.stop();A=null;render();window.scrollTo(0,0)},
+ tts:(v,b)=>say(b.dataset.s,!!b.dataset.slow,null,b.dataset.who),
+ reveal:()=>{const a=A,id=a.q[a.i];a.rev=true;render();if(a.modes?.[id]!=='listen')say(PH[id].es)},
+ g:v=>{const a=A,id=a.q[a.i],g=+v;if(a.id==='review'&&!a.practice)grade(id,g);if(g===0)a.q.push(id);a.i++;a.rev=false;a.heard=null;
+  if(a.i>=a.q.length){if(a.id==='sayit'&&!a.practice)addCards(C[a.n].ph,0);markDone(a.id)}save();render();autoplay()},
+ chkopen:()=>{A.chk=true;render();const i=$('#say_in');if(i)i.focus()},
+ chk:v=>{const a=A,i=$('#say_in'),val=(i&&i.value||'').trim();if(!val){toast('Say it with your keyboard’s microphone first');return}a.heard={text:val,score:sim(val,PH[v].es)};a.rev=true;render();say(PH[v].es)},
+ mic:v=>{const a=A;if(a.lis){try{recog&&recog.stop()}catch(e){}return}a.lis=true;a.heard=null;render();hear(PH[v].es,res=>{if(A!==a)return;a.lis=false;a.heard=res;if(!res.err){a.rev=true;render();say(PH[v].es)}else render()})},
+ pm:v=>{const a=A,s=sub(a),pm=s.pm||(s.pm=[]);say(SOUNDS[+v][2]);if(!pm.includes(+v))pm.push(+v);save();if(pm.length>=SOUNDS.length)markDone('review');render()},
+ rep:v=>{const a=A,s=sub(a),sh=s.sh||(s.sh={});sh[v]=Math.min(3,(sh[v]|0)+1);save();if(C[a.n].ph.every(p=>(sh[p.id]|0)>=3))markDone('shadow');render()},
+ rec:v=>toggleRec(v),
+ pb:v=>{hush();try{new Audio(recU[v]).play()}catch(e){}},
+ qstart:()=>{const a=A,P=a.bl.params,{focus,others}=pools(a.n,P.pool);a.qz={items:makeQuiz(focus,others,P.q),i:0,right:0,pick:null};a.dc=null;render();window.scrollTo(0,0);autoplay()},
+ qpick:v=>{const z=A.qz,it=z.items[z.i];if(z.pick!=null)return;z.pick=+v;if(it.opts[+v]===it.p)z.right++;render()},
+ qnext:()=>{const a=A,z=a.qz;z.i++;z.pick=null;if(z.i>=z.items.length){z.end=true;const R=sub(a);R.quiz=Math.max(R.quiz||0,z.right/z.items.length);save();listenCheck(a)}render();autoplay()},
+ dstart:()=>{const a=A,P=a.bl.params,{focus,others}=pools(a.n,P.pool);let c=focus.filter(dictable);if(c.length<P.d)c=c.concat(others.filter(dictable));a.dc={items:shuffle(c).slice(0,P.d),i:0,sc:[],val:''};a.qz=null;render();window.scrollTo(0,0);autoplay()},
+ dcheck:()=>{const z=A.dc,p=z.items[z.i];z.val=$('#dictIn').value;z.last=sim(z.val,p.es);z.sc.push(z.last);z.chk=true;render()},
+ dnext:()=>{const a=A,z=a.dc;z.i++;z.chk=false;z.val='';if(z.i>=z.items.length){z.end=true;const R=sub(a);R.dict=Math.max(R.dict||0,avg(z.sc));save();listenCheck(a)}render();autoplay();const t=$('#dictIn');if(t)t.focus()},
+ lmenu:()=>{A.qz=null;A.dc=null;hush();render()},
+ dplay:v=>{const a=A,D=C[a.n].dl;hush();const hl=i=>document.querySelectorAll('.ln').forEach((e,k)=>e.classList.toggle('on',k===i));
+  playSeq(D,0,v==='slow',hl,()=>{hl(-1);const s=sub(a).dl||(sub(a).dl={});if(!s.l){s.l=1;save();a.showEs=true;dialogCheck(a);if(A===a)render()}})},
+ dtog:v=>{const a=A;if(v==='es')a.showEs=!a.showEs;else a.showEn=!a.showEn;hush();render()},
+ rpgo:(v,b)=>{const a=A,d=b.dataset.d?+b.dataset.d:a.n;hush();a.rp={lines:C[d].dl,me:v,i:0,rev:false,d};window.scrollTo(0,0);rpStep()},
+ rpme:v=>{A.me=v;render()},
+ rprev:()=>{const z=A.rp,l=z.lines[z.i];z.rev=true;render();say(l.es,false,null,l.s)},
+ rpnext:()=>{const z=A.rp;z.i++;z.rev=false;rpStep()},
+ rpstep:()=>rpStep(),
+ rpskip:()=>{hush();A.rp.i++;rpStep()},
+ rpquit:()=>{hush();A.rp=null;render()},
+ spgo:v=>{const a=A;hush();a.i=+v;a.t={acc:0,st:0};a.shown=false;a.tx=false;render();autoplay()},
+ sptx:()=>{A.tx=!A.tx;render()},
+ spstart:()=>{hush();A.t.st=Date.now();render()},
+ spstop:()=>{const a=A;a.t.acc=spEl(a);a.t.st=0;render()},
+ spdone:()=>{const a=A,s=sub(a),done=s.pr||(s.pr=[]),it=a.items[a.i];a.t.acc=spEl(a);a.t.st=0;if(!done.includes(a.i))done.push(a.i);a.shown=true;save();if(done.length>=a.items.length)markDone('speak');render();if(it.a)say(it.a)},
+ spnext:()=>{const a=A,s=sub(a),done=s.pr||[];if(done.length>=a.items.length){ACT.back();return}let k=a.items.findIndex((x,i)=>!done.includes(i));a.i=k<0?(a.i+1)%a.items.length:k;a.t={acc:0,st:0};a.shown=false;a.tx=false;render();window.scrollTo(0,0);autoplay()},
+ imm:v=>{const a=A,r=rec(a.n),[k,x]=v.split(':');r[k]=Math.max(0,(r[k]|0)+ +x);save();const T=a.bl.tgt;if((r.lis|0)>=T.lis&&(r.talk|0)>=T.talk)markDone('immerse');checkDone(a.n);render()},
+ copy:()=>{const t=$('#ex');const ok=()=>toast('Backup code copied');try{navigator.clipboard.writeText(t.value).then(ok,()=>{t.select();toast('Select all and copy the code')})}catch(e){t.select();toast('Select all and copy the code')}},
+ import:v=>{const el=$('#'+v),raw=(el&&el.value||'').trim();try{const o=JSON.parse(decodeURIComponent(escape(atob(raw.replace(/^HABLA1:/,'')))));if(!o.days||!o.set||!o.cards)throw 0;S=o;save();A=null;tab='today';viewN=null;render();toast('Progress restored')}catch(e){toast('That code didn’t work. Copy the whole code and try again.')}},
+ reset:()=>modal(`<h2>Reset everything?</h2><p>This deletes all progress in this browser. Copy your backup code first if you might want it later.</p><div class="row"><button class="wide" data-a="mclose">Cancel</button><button class="danger wide" data-a="reset2">Reset</button></div>`),
+ reset2:()=>{try{localStorage.removeItem(KEY)}catch(e){}S=null;A=null;tab='today';viewN=null;closeModal();render()},
+ mclose:v=>{closeModal();if(v==='home'){hush();A=null;tab='today';viewN=null;render();window.scrollTo(0,0)}}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=ACT[b.dataset.a];if(f)f(b.dataset.v,b,e)});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='q')$('#bl').innerHTML=bookList(t.value);if(t.id==='sr'){S.set.rate=+t.value;$('#srv').textContent=S.set.rate.toFixed(2)+'×';save()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.rec&&t.files&&t.files[0]){const id=t.dataset.rec;if(recU[id])URL.revokeObjectURL(recU[id]);recU[id]=URL.createObjectURL(t.files[0]);render();toast('Recording added. Tap Me to hear it.');return}if(!S)return;if(t.id==='sv'){S.set.voice=t.value;save()}if(t.id==='sv2'){S.set.voiceB=t.value;save()}if(t.id==='tg'){S.set.target=+t.value;save();checkDone(curDay())}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)closeModal();if(e.key==='Enter'&&e.target.id==='say_in'){e.preventDefault();ACT.chk(e.target.dataset.id)}});
+
+/* ---------- time tracking ---------- */
+let lastAct=Date.now();['pointerdown','keydown','scroll','touchstart'].forEach(ev=>addEventListener(ev,()=>{lastAct=Date.now()},{passive:true,capture:true}));
+setInterval(()=>{if(!S||document.visibilityState!=='visible')return;const n=curDay();if(n>60)return;const r=S.days[n]||rec(n);if(r.done)return;
+ const live=Date.now()-lastAct<300000||speaking||timerOn;if(!live)return;r.secs++;if(r.secs%15===0)save();
+ if(r.secs%60===0){checkDone(n);if(!A&&tab==='today'&&(viewN||curDay())===n){const m=mins(n),T=S.set.target;document.querySelectorAll('[data-time]').forEach(e=>e.textContent=m);const arc=$('#arc'),t=$('#arct');if(arc)arc.setAttribute('stroke-dashoffset',(ARC*(1-Math.min(1,m/T))).toFixed(1));if(t)t.textContent=Math.min(100,Math.round(m/T*100))+'%'}}},1000);
+setInterval(()=>{const a=A;timerOn=!!(a&&a.id==='speak'&&a.t&&a.t.st);if(!timerOn)return;const el=spEl(a),e=$('#tmr');if(e)e.textContent=fmtT(el);const d=$('#spDone');if(d&&d.disabled&&el>=a.items[a.i].secs){d.disabled=false;d.classList.add('pri')}},250);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){save();hush()}});
+
+/* ---------- boot ---------- */
+loadVoices();if(TTS)speechSynthesis.onvoiceschanged=()=>{loadVoices();if(!A&&(!S||tab==='set'||tab==='today'))render()};
+if(topLevel&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&document.querySelector('link[rel=manifest]')){navigator.serviceWorker.register('sw.js').catch(()=>{});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}
+const H=window.claude&&window.claude.hot;
+if(H&&H.snapshot)H.snapshot(()=>({tab,viewN}));
+const boot=d=>{d=d||{};if(d.tab)tab=d.tab;if(d.viewN)viewN=d.viewN;render()};
+if(H&&H.ready)H.ready(boot);else boot(H&&H.data);
+})();
+</script>
+</body>
+</html>
