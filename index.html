@@ -6,13 +6,13 @@
 <title>Habla in 60 days</title>
 <meta name="claude:search" content="A playful 60-day Spanish speaking and listening trainer with an original cartoon speech-bubble mascot, chunky press-down buttons, bright colors and a winding day-by-day path. Each two-hour day has goals: review, shadowing and speaking checks scored by a pronunciation accuracy meter with a pass mark, an audio quiz and dictation, dialogue role-play, timed answers and immersion minutes. The next day unlocks only when they are met. Works offline with the device's voices; in the style of gamified language-learning apps.">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#1d3c9e">
+<meta name="theme-color" content="#8fd3ff">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111a30);--ink:light-dark(#1f2639,#eef2ff);--mut:light-dark(#68718e,#a3add0);--pan:light-dark(#f3f6ff,#19244a);--line:light-dark(#e1e6f5,#2c3964);--line2:light-dark(#cdd5ee,#202c52);--blue:#3d6bff;--blue-d:#2347d4;--sun:#ffc531;--sun-d:#dd9c00;--coral:#ff6650;--coral-d:#d23f2b;--ok:#22c07a;--ok-d:#139257;--okbg:light-dark(#dcf7e9,#11382a);--badbg:light-dark(#ffe5e0,#3f1e1b);--okt:light-dark(#0c7342,#6be3ab);--badt:light-dark(#bf331d,#ff9c8c);--hero:light-dark(#3d6bff,#2338a0);--tipbg:light-dark(#fff5d6,#2c2a1d)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111a30);--ink:light-dark(#1f2639,#eef2ff);--mut:light-dark(#68718e,#a3add0);--pan:light-dark(#f3f6ff,#19244a);--line:light-dark(#e1e6f5,#2c3964);--line2:light-dark(#cdd5ee,#202c52);--blue:#2f80ff;--blue-d:#1d5fd0;--red:#ef3b45;--red-d:#c2232d;--sky1:light-dark(#8fd3ff,#16224f);--sky2:light-dark(#e6f6ff,#2b3b7a);--sunc:light-dark(#ffcf3a,#f4e6a8);--cloud:light-dark(#ffffff,rgba(255,255,255,.13));--hill1:light-dark(#9be07f,#1f5a46);--hill2:light-dark(#62c66f,#174636);--chip:light-dark(rgba(255,255,255,.72),rgba(255,255,255,.1));--sun:#ffc531;--sun-d:#dd9c00;--coral:#ff6650;--coral-d:#d23f2b;--ok:#22c07a;--ok-d:#139257;--okbg:light-dark(#dcf7e9,#11382a);--badbg:light-dark(#ffe5e0,#3f1e1b);--okt:light-dark(#0c7342,#6be3ab);--badt:light-dark(#bf331d,#ff9c8c);--tipbg:light-dark(#fff5d6,#2c2a1d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -33,21 +33,34 @@ label{display:block;font-weight:800;margin:12px 0 6px}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="tHead" cx="34%" cy="26%" r="82%"><stop offset="0" stop-color="#f3b779"/><stop offset=".55" stop-color="#d98d4e"/><stop offset="1" stop-color="#b46a33"/></radialGradient><radialGradient id="tMuz" cx="40%" cy="28%" r="80%"><stop offset="0" stop-color="#fff3e6"/><stop offset="1" stop-color="#f4cfa8"/></radialGradient><linearGradient id="tHorn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbf2"/><stop offset="1" stop-color="#e8cf9f"/></linearGradient><radialGradient id="tFl" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#ff6f73"/><stop offset="1" stop-color="#c8141f"/></radialGradient><linearGradient id="tBand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0474f"/><stop offset="1" stop-color="#c81d25"/></linearGradient><clipPath id="logoClip"><rect width="120" height="120" rx="28"/></clipPath></defs></svg>
 <style>
 .pri{background:var(--blue);border-color:var(--blue);box-shadow:0 4px 0 var(--blue-d);color:#fff}
 .acc{background:var(--sun);border-color:var(--sun);box-shadow:0 4px 0 var(--sun-d);color:#3a2900}
 .okb{background:var(--ok);border-color:var(--ok);box-shadow:0 4px 0 var(--ok-d);color:#fff}
 .danger{background:var(--coral);border-color:var(--coral);box-shadow:0 4px 0 var(--coral-d);color:#fff}
 .ghost{background:transparent;border-color:transparent;box-shadow:none;color:inherit}
-.hero{background:var(--hero);color:#fff;position:relative;overflow:hidden;padding:calc(16px + env(safe-area-inset-top,0px)) 0 28px;border-radius:0 0 32px 32px}
-.dots{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero{background:linear-gradient(180deg,var(--sky1),var(--sky2));color:var(--ink);position:relative;overflow:hidden;padding:calc(54px + env(safe-area-inset-top,0px)) 0 78px;border-radius:0 0 34px 34px}
+.scene{position:absolute;inset:0;pointer-events:none}
+.bunt{position:absolute;top:env(safe-area-inset-top,0px);left:0;width:100%;height:42px}
+.sun{position:absolute;top:calc(40px + env(safe-area-inset-top,0px));right:-18px;width:116px;height:116px}
+.rays{transform-origin:50px 50px;animation:spin 50s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cloud{position:absolute;width:112px;height:46px}
+.c1{top:calc(62px + env(safe-area-inset-top,0px));left:38%;width:84px;height:35px;opacity:.85;animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(-40px)}}
+.hills{position:absolute;left:0;bottom:0;width:100%;height:74px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:24px;letter-spacing:-.2px}
+.logo{display:block;filter:drop-shadow(0 3px 0 rgba(0,0,0,.14))}
+.cta{background:var(--red);border-color:var(--red);box-shadow:0 5px 0 var(--red-d);color:#fff}
 .hero .wrap{position:relative}
 .stats{display:flex;gap:8px;flex-wrap:wrap}
-.chipx{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.17);border-radius:999px;padding:5px 12px;font-weight:900;font-size:16px}
+.chipx{display:inline-flex;align-items:center;gap:6px;background:var(--chip);border-radius:999px;padding:5px 12px;font-weight:900;font-size:16px}
 .chipx svg{width:20px;height:20px}
 .hgrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;margin-top:16px}
 .kick{font-size:14px;font-weight:800;color:var(--mut)}
-.hero .kick{color:rgba(255,255,255,.85)}
+.hero .kick{color:var(--ink);opacity:.75}
 .hero h1{font-size:clamp(32px,8vw,48px);margin:4px 0 10px}
 .say{position:relative;background:#fff;color:#1f2639;border-radius:16px;padding:7px 12px;font-weight:900;font-size:15px;margin-bottom:10px;box-shadow:0 3px 0 rgba(0,0,0,.15);white-space:nowrap}
 .say::after{content:"";position:absolute;bottom:-8px;right:34px;border:8px solid transparent;border-top-color:#fff;border-bottom:0}
@@ -55,16 +68,16 @@ label{display:block;font-weight:800;margin:12px 0 6px}
 .bubi{display:block;animation:bob 2.8s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px)}}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{background:rgba(255,255,255,.18);border-radius:999px;padding:4px 12px;font-size:15px;font-weight:800}
-.tbar{height:20px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin:18px 0 6px}
+.chip{background:var(--chip);border-radius:999px;padding:4px 12px;font-size:15px;font-weight:800}
+.tbar{height:20px;border-radius:99px;background:var(--chip);box-shadow:inset 0 2px 0 rgba(0,0,0,.06);overflow:hidden;margin:18px 0 6px}
 .tbar i,.pbar i{display:block;height:100%;border-radius:99px;position:relative;transition:width .35s}
-.tbar i{background:var(--sun)}
+.tbar i{background:var(--red)}
 .tbar i::after,.pbar i::after{content:"";position:absolute;left:8px;right:8px;top:4px;height:5px;border-radius:9px;background:rgba(255,255,255,.4)}
 .tlab{display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:15px}
 .go{margin-top:18px;width:100%;min-height:58px;font-size:19px;border-radius:18px}
 .hnote{margin:16px 0 0;font-weight:800}
 .lede{font-size:18px;max-width:46ch;opacity:.95}
-.ghostw{background:transparent;color:#fff;border-color:rgba(255,255,255,.55);box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.ghostw{background:var(--bg);color:var(--ink)}
 .sec{font-size:24px;margin:28px 0 12px}
 .goals{display:grid;gap:12px}
 .goal{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;padding:12px 14px;border-radius:20px;min-height:78px;justify-content:stretch}
@@ -181,7 +194,7 @@ textarea{resize:vertical}
 
 <style>
 .ph .stats{margin-top:16px}
-.stat{background:rgba(255,255,255,.16);border-radius:18px;padding:10px 14px;flex:1 1 130px}
+.stat{background:var(--chip);border-radius:18px;padding:10px 14px;flex:1 1 130px}
 .stat b{display:block;font-size:28px;font-weight:900;line-height:1.1}
 .stat span{font-size:14px;font-weight:800;opacity:.9}
 .wkb{border-radius:22px;padding:14px 18px;color:#fff;margin:30px 0 10px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
@@ -1375,12 +1388,31 @@ immerse:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="
 I.sayit=I.mic;I.listen=I.spk;I.rp=I.dialog;
 const BC={review:'#3d6bff',shadow:'#ff6650',sayit:'#0fa3b5',listen:'#f08a00',dialog:'#7a5cff',rp:'#7a5cff',speak:'#e8407a',immerse:'#22c07a'};
 const WKC=['','#3d6bff','#e8503a','#0f96a8','#6b4dff','#e23d7a','#13925a','#2347d4','#c47600','#3d6bff'];
-/* Bubi, the Habla mascot: a speech bubble with a tile flower */
-function bubi(m,s){m=m||'happy';s=s||96;
- const mouth=m==='cheer'?'<path d="M45 57q15 20 30 0z" fill="#1f2639"/><path d="M52 64q8 6 16 0" fill="#ff8a78"/>':m==='oops'?'<path d="M49 66q11-9 22 0" fill="none" stroke="#1f2639" stroke-width="4.5" stroke-linecap="round"/>':m==='wow'?'<ellipse cx="60" cy="62" rx="7" ry="8.5" fill="#1f2639"/>':'<path d="M47 58q13 13 26 0" fill="none" stroke="#1f2639" stroke-width="4.5" stroke-linecap="round"/>';
- const eyes=m==='cheer'?'<path d="M37 43q7-9 14 0M69 43q7-9 14 0" fill="none" stroke="#1f2639" stroke-width="4.5" stroke-linecap="round"/>':'<g fill="#1f2639"><ellipse cx="44" cy="41" rx="7" ry="9"/><ellipse cx="76" cy="41" rx="7" ry="9"/></g><g fill="#fff"><circle cx="46.5" cy="38" r="2.8"/><circle cx="78.5" cy="38" r="2.8"/></g>';
- return `<svg class="bubi" width="${s}" height="${Math.round(s*.95)}" viewBox="0 0 120 114" aria-hidden="true"><path d="M24 10h74a18 18 0 0 1 18 18v42a18 18 0 0 1-18 18H50l-24 20 5-20h-7A18 18 0 0 1 6 70V28a18 18 0 0 1 18-18z" fill="#fff" stroke="#1f2639" stroke-width="4.5" stroke-linejoin="round"/>${eyes}<g fill="#ff8a78" opacity=".8"><ellipse cx="29" cy="57" rx="7.5" ry="4.5"/><ellipse cx="91" cy="57" rx="7.5" ry="4.5"/></g>${mouth}<g transform="translate(104 13)"><g fill="#3d6bff" stroke="#1f2639" stroke-width="2"><ellipse rx="5.5" ry="9.5" cy="-8"/><ellipse rx="5.5" ry="9.5" cy="8"/><ellipse rx="9.5" ry="5.5" cx="-8"/><ellipse rx="9.5" ry="5.5" cx="8"/></g><circle r="5.5" fill="#ffc531" stroke="#1f2639" stroke-width="2"/></g></svg>`}
-const DOTS='<svg class="dots" aria-hidden="true"><g fill="rgba(255,255,255,.11)"><circle cx="6%" cy="22%" r="26"/><circle cx="94%" cy="8%" r="52"/><circle cx="74%" cy="92%" r="34"/><circle cx="22%" cy="96%" r="18"/><circle cx="48%" cy="30%" r="10"/></g><g fill="#ffc531"><circle cx="86%" cy="44%" r="5"/><circle cx="58%" cy="9%" r="4"/><circle cx="14%" cy="60%" r="4"/><circle cx="40%" cy="78%" r="3"/></g></svg>';
+/* Toro, the Habla mascot: a little bull calf with a carnation and a polka-dot neckerchief */
+const TORO_DEFS_UNUSED='<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><radialGradient id="tHead" cx="34%" cy="26%" r="82%"><stop offset="0" stop-color="#f3b779"/><stop offset=".55" stop-color="#d98d4e"/><stop offset="1" stop-color="#b46a33"/></radialGradient><radialGradient id="tMuz" cx="40%" cy="28%" r="80%"><stop offset="0" stop-color="#fff3e6"/><stop offset="1" stop-color="#f4cfa8"/></radialGradient><linearGradient id="tHorn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbf2"/><stop offset="1" stop-color="#e8cf9f"/></linearGradient><radialGradient id="tFl" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#ff6f73"/><stop offset="1" stop-color="#c8141f"/></radialGradient><linearGradient id="tBand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0474f"/><stop offset="1" stop-color="#c81d25"/></linearGradient><clipPath id="logoClip"><rect width="120" height="120" rx="28"/></clipPath></defs></svg>';
+function toroParts(m){
+ const O='#5b331a';
+ const eyesN=(r)=>`<g fill="#2b1a12"><ellipse cx="47" cy="56" rx="${7.5*r}" ry="${9.5*r}"/><ellipse cx="73" cy="56" rx="${7.5*r}" ry="${9.5*r}"/></g><g fill="#fff"><circle cx="49.8" cy="51.8" r="3.3"/><circle cx="75.8" cy="51.8" r="3.3"/><circle cx="45" cy="60.6" r="1.5"/><circle cx="71" cy="60.6" r="1.5"/></g>`;
+ const eyes=m==='cheer'?`<path d="M39.5 58 Q47 47.5 54.5 58 M65.5 58 Q73 47.5 80.5 58" fill="none" stroke="#2b1a12" stroke-width="4.2" stroke-linecap="round"/>`:m==='wow'?eyesN(1.15):eyesN(1);
+ const brows=m==='oops'?`<path d="M39 46.5 L52 42.5 M81 46.5 L68 42.5" stroke="${O}" stroke-width="3.2" stroke-linecap="round"/>`:'';
+ const mouth=m==='cheer'?`<path d="M49.5 85 Q60 100 70.5 85 Z" fill="#7a2a1a" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/><path d="M54 92 Q60 97.5 66 92 Q60 89 54 92Z" fill="#ff8f8f"/>`:m==='oops'?`<path d="M52.5 91.5 Q60 85.5 67.5 91.5" fill="none" stroke="${O}" stroke-width="3.2" stroke-linecap="round"/>`:m==='wow'?`<ellipse cx="60" cy="89.5" rx="4.2" ry="5" fill="#7a2a1a"/>`:`<path d="M51.5 86.5 Q60 95 68.5 86.5" fill="none" stroke="${O}" stroke-width="3.2" stroke-linecap="round"/>`;
+ const sweat=m==='oops'?`<path d="M27 31 q5 7 0 11 q-5-4 0-11z" fill="#8fd0ff" stroke="#3a7bd5" stroke-width="1.6"/>`:'';
+ return `<path d="M33 97 Q60 109 87 97 L60 122 Z" fill="url(#tBand)" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><g fill="#fff"><circle cx="50" cy="105" r="2.2"/><circle cx="68" cy="105.5" r="2.2"/><circle cx="59" cy="113.5" r="2"/></g>
+<path d="M38.5 37 C27 34 19 24 20.5 10.5 C27 19 35 23.5 47 27 Z" fill="url(#tHorn)" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><path d="M81.5 37 C93 34 101 24 99.5 10.5 C93 19 85 23.5 73 27 Z" fill="url(#tHorn)" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>
+<g transform="rotate(-20 21 55)"><ellipse cx="21" cy="55" rx="15.5" ry="8.5" fill="#d98d4e" stroke="${O}" stroke-width="3"/><ellipse cx="23" cy="55" rx="9.5" ry="4.5" fill="#f7a8a3"/></g><g transform="rotate(20 99 55)"><ellipse cx="99" cy="55" rx="15.5" ry="8.5" fill="#d98d4e" stroke="${O}" stroke-width="3"/><ellipse cx="97" cy="55" rx="9.5" ry="4.5" fill="#f7a8a3"/></g>
+<path d="M60 24 C85 24 98.5 39 98.5 60.5 C98.5 85 82 100.5 60 100.5 C38 100.5 21.5 85 21.5 60.5 C21.5 39 35 24 60 24 Z" fill="url(#tHead)" stroke="${O}" stroke-width="3"/>
+<path d="M46.5 29.5 C46 18 57 14.5 60 22 C63.5 13.5 76 17 73.5 29.5 C67 25.5 54 25.5 46.5 29.5 Z" fill="#7a4322" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/>
+<ellipse cx="41" cy="38.5" rx="10.5" ry="5.5" fill="#fff" opacity=".3" transform="rotate(-30 41 38.5)"/>
+${brows}${eyes}<g fill="#ff8f8f" opacity=".6"><ellipse cx="33.5" cy="71" rx="6.8" ry="4.2"/><ellipse cx="86.5" cy="71" rx="6.8" ry="4.2"/></g>
+<ellipse cx="60" cy="80" rx="23.5" ry="15.8" fill="url(#tMuz)" stroke="${O}" stroke-width="3"/><g fill="#7a4322"><ellipse cx="51.5" cy="76.5" rx="3.1" ry="4.1"/><ellipse cx="68.5" cy="76.5" rx="3.1" ry="4.1"/></g>${mouth}
+<g transform="translate(100 37)"><path d="M-6 8 q-9 1 -12 9 q8 1 12-5z" fill="#3fae5a" stroke="${O}" stroke-width="1.8" stroke-linejoin="round"/><circle r="10" fill="url(#tFl)" stroke="${O}" stroke-width="2.4"/><g fill="none" stroke="#9e101a" stroke-width="1.7" stroke-linecap="round"><path d="M-6-2.5q2.5-4.5 5.5-1q3-3.5 6 .5"/><path d="M-6.5 3.5q3-2.5 6.5 0q3.2-2.5 6.5 .5"/></g></g>${sweat}`}
+function bubi(m,s){s=s||96;return `<svg class="bubi" width="${s}" height="${Math.round(s*1.04)}" viewBox="0 0 120 125" aria-hidden="true">${toroParts(m||'happy')}</svg>`}
+function logoSvg(s,cls){return `<svg class="${cls||'logo'}" width="${s}" height="${s}" viewBox="0 0 120 120" aria-hidden="true"><g clip-path="url(#logoClip)"><rect width="120" height="120" fill="#c60b1e"/><rect y="30" width="120" height="60" fill="#ffc400"/></g><g transform="translate(12 5.5) scale(.8)">${toroParts('happy')}</g></svg>`}
+
+const qb=(a,b,c,t)=>(1-t)*(1-t)*a+2*(1-t)*t*b+t*t*c;
+const FLAGS=Array.from({length:20},(_,i)=>{const x=10+i*20,y=x<=200?qb(6,34,10,(x+5)/205):qb(10,-14,10,(x-200)/205);return `<path d="M${x-8} ${y.toFixed(1)}L${x+8} ${y.toFixed(1)}L${x} ${(y+17).toFixed(1)}Z" fill="${i%2?'#ffc400':'#e63946'}"/>`}).join('');
+const CLOUD='<path d="M18 44a14 14 0 0 1 3-28a21 21 0 0 1 38-7a17 17 0 0 1 30 7a14 14 0 0 1 11 28z" fill="var(--cloud)"/>';
+const SCENE=`<div class="scene" aria-hidden="true"><svg class="bunt" viewBox="0 0 400 44" preserveAspectRatio="none"><path d="M-5 6Q100 34 200 10T405 10" fill="none" stroke="#8a5a3c" stroke-width="1.6" vector-effect="non-scaling-stroke"/>${FLAGS}</svg><svg class="sun" viewBox="0 0 100 100"><g class="rays" stroke="var(--sunc)" stroke-width="5" stroke-linecap="round" opacity=".6">${Array.from({length:10},(_,i)=>{const a=i*Math.PI/5;return `<path d="M${(50+34*Math.cos(a)).toFixed(1)} ${(50+34*Math.sin(a)).toFixed(1)}L${(50+46*Math.cos(a)).toFixed(1)} ${(50+46*Math.sin(a)).toFixed(1)}"/>`}).join('')}</g><circle cx="50" cy="50" r="25" fill="var(--sunc)"/></svg><svg class="cloud c1" viewBox="0 0 120 50">${CLOUD}</svg><svg class="hills" viewBox="0 0 400 80" preserveAspectRatio="none"><path d="M0 38Q90 0 190 28T400 20V80H0Z" fill="var(--hill1)"/><path d="M0 60Q130 28 250 54T400 48V80H0Z" fill="var(--hill2)"/></svg></div>`;
 const OKW=['¡Excelente!','¡Perfecto!','¡Muy bien!','¡Genial!','¡Eso es!'];
 const NOW=['¡Casi!','Uy, casi','Otra vez'];
 
@@ -1512,7 +1544,7 @@ const sub=a=>a.practice?a.res:rec(a.n).sub;
 function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
 function modal(h){const m=$('#modal');m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true">${h}</div>`;m.hidden=false;const b=m.querySelector('button');if(b)b.focus()}
 const closeModal=()=>{$('#modal').hidden=true};
-function confetti(){const c=document.createElement('div');c.className='conf';const cols=['#3d6bff','#ffc531','#ff6650','#22c07a','#7a5cff','#e8407a'];
+function confetti(){const c=document.createElement('div');c.className='conf';const cols=['#ef3b45','#ffc400','#2f80ff','#22c07a','#ff6650','#ffffff'];
  c.innerHTML=Array.from({length:70},()=>`<i style="left:${(Math.random()*100).toFixed(1)}%;background:${pick(cols)};animation-delay:${(Math.random()*.6).toFixed(2)}s"></i>`).join('');document.body.appendChild(c);setTimeout(()=>c.remove(),3600)}
 const finishCard=(t,m)=>`<div class="card big center">${bubi('cheer',120).replace('class="bubi"','class="bubi" style="margin:0 auto"')}<h2 class="mt">${t}</h2><p class="lead">${m}</p><div class="row c"><button class="okb wide" data-a="back">Continue</button></div></div>`;
 const fbV=(ok,title,subt,btns)=>`<div class="spacer"></div><div class="fb ${ok?'ok':'no'}" role="status"><div class="wrap"><div class="fbh">${bubi(ok?'cheer':'oops',56)}<div><h3>${esc(title)}</h3>${subt?`<p>${subt}</p>`:''}</div></div><div class="row">${btns}</div></div></div>`;
@@ -1522,12 +1554,13 @@ function meterV(h){const p=Math.round(h.score*100),w=Math.max(p,3);
  return `<div class="meter"><div class="mtop"><span class="kick">Pronunciation accuracy</span><b class="${h.pass?'ok':'no'}">${p}%</b></div><div class="gauge"><i style="width:${w}%;background-size:${Math.round(10000/w)}% 100%"></i><span class="pm" style="left:${passPct()}%"></span></div><div class="words">${h.words.map(x=>`<span class="wd ${x.ok?'ok':'no'}">${esc(x.d)}</span>`).join('')}</div><p class="note">Heard: “${esc(h.text)}”</p></div>`}
 function speakUI(a,id){const h=a.heard;
  if(h&&!h.err)return meterV(h);
- return `<div class="micbig">${srOK?`<button class="micb ${a.lis?'on':''}" data-a="mic" data-v="${id}" aria-label="${a.lis?'Stop listening':'Tap and speak'}">${I.mic}</button><span class="miclab">${a.lis?'Listening… tap to stop':'Tap and speak'}</span>`:''}${a.chk?'':`<button class="sm ${srOK?'ghost':''}" data-a="chkopen">${srOK?'Use keyboard mic instead':I.mic+'Speak with your keyboard mic'}</button>`}</div>${a.chk?chkBox(id):''}${h&&h.err?`<p class="note">${esc(micMsg(h.err))}</p>`:''}`}
+ return `<div class="micbig">${srOK?`<button class="micb ${a.lis?'on':''}" data-a="mic" data-v="${id}" aria-label="${a.lis?'Stop listening':'Tap and speak'}">${I.mic}</button><span class="miclab">${a.lis?'Listening… tap to stop':'Tap and speak'}</span>`:''}${a.chk?'':`<button class="sm ${srOK?'ghost':''}" data-a="chkopen">${srOK?'Use keyboard mic instead':I.mic+'Speak with your keyboard mic'}</button>`}</div>${a.chk?chkBox(id):''}${h&&h.err?`<p class="note">${esc(micMsg(h.err))}</p><div class="row c"><button class="sm" data-a="bypass" data-v="${id}">${I.check}I said it right</button></div>`:''}`}
 function prPanel(a,kind,id){const h=a.heard,P=Math.round(h.score*100),gate=S.set.gate;let b;
- if(kind==='review')b=h.pass?`<button class="okb wide" data-a="g" data-v="1">Good</button><button class="wide" data-a="g" data-v="2">Easy</button>`:`<button class="danger wide" data-a="retry" data-v="${id}">Try again</button><button class="wide" data-a="g" data-v="0">Skip for now</button>${gate?'':`<button class="wide" data-a="g" data-v="1">Good anyway</button>`}`;
- else if(kind==='sayit')b=h.pass?`<button class="okb wide" data-a="g" data-v="1">Continue</button>`:`<button class="danger wide" data-a="retry" data-v="${id}">Try again</button><button class="wide" data-a="g" data-v="0">Skip for now</button>${gate?'':`<button class="wide" data-a="g" data-v="1">Continue anyway</button>`}`;
- else b=h.pass?`<button class="okb wide" data-a="shnext">Continue</button>`:`<button class="danger wide" data-a="retry" data-v="${id}">Try again</button><button class="wide" data-a="shnext" data-v="skip">Next phrase</button>${gate?'':`<button class="wide" data-a="shnext" data-v="anyway">Count it anyway</button>`}`;
- return fbV(h.pass,h.t,h.pass?`${P}% accuracy · +2 XP`:`${P}%. You need ${passPct()}%. Listen to the answer, then try again.`,b)}
+ if(kind==='review')b=h.pass?`<button class="okb wide" data-a="g" data-v="1">Good</button><button class="wide" data-a="g" data-v="2">Easy</button>`:`<button class="danger wide" data-a="retry" data-v="${id}">Try again</button>${BYP(id)}<button class="wide" data-a="g" data-v="0">Skip for now</button>`;
+ else if(kind==='sayit')b=h.pass?`<button class="okb wide" data-a="g" data-v="1">Continue</button>`:`<button class="danger wide" data-a="retry" data-v="${id}">Try again</button>${BYP(id)}<button class="wide" data-a="g" data-v="0">Skip for now</button>`;
+ else b=h.pass?`<button class="okb wide" data-a="shnext">Continue</button>`:`<button class="danger wide" data-a="retry" data-v="${id}">Try again</button>${BYP(id)}<button class="wide" data-a="shnext" data-v="skip">Next phrase</button>`;
+ return fbV(h.pass,h.t,h.pass?(h.byp?'Counted as correct':`${P}% accuracy · +2 XP`):`${P}%. You need ${passPct()}%. Listen, then try again, or tap “I said it right” if the app misheard you.`,b)}
+const BYP=id=>`<button class="okb wide" data-a="bypass" data-v="${id}">${I.check}I said it right</button>`;
 
 /* ---------- views ---------- */
 function render(){const app=$('#app');
@@ -1536,7 +1569,7 @@ function render(){const app=$('#app');
  $('#nav').hidden=!S||!!A;document.body.classList.toggle('lesson',!!A)}
 
 const dayOpts=sel=>PLAN.map(p=>`<option value="${p.n}" ${p.n===sel?'selected':''}>Day ${p.n} · ${esc(dayTitle(p.n))}</option>`).join('');
-function onboardV(){return `<section class="hero">${DOTS}<div class="wrap"><div class="hgrid"><div><div class="kick">Spanish · speaking and listening</div><h1>Conversational Spanish in 60 days</h1></div><div class="mas"><div class="say">¡Hola!</div>${bubi('happy',100)}</div></div><p class="lede">Two hours a day. Each day has goals you must reach before the next one unlocks: review, shadowing, speaking checks, listening tests, role-plays and, later, real conversations.</p><button class="acc go" data-a="begin" data-v="1">I’m new to Spanish: start Day 1</button><div class="row"><button class="ghostw wide" data-a="begin" data-v="8">I know the basics: start Day 8</button></div></div></section>
+function onboardV(){return `<section class="hero">${SCENE}<div class="wrap"><div class="brand">${logoSvg(52)}Habla</div><div class="hgrid"><div><div class="kick">Spanish · speaking and listening</div><h1>Conversational Spanish in 60 days</h1></div><div class="mas"><div class="say">¡Hola! Soy Toro.</div>${bubi('cheer',104)}</div></div><p class="lede">Two hours a day. Each day has goals you must reach before the next one unlocks: review, shadowing, speaking checks, listening tests, role-plays and, later, real conversations.</p><button class="cta go" data-a="begin" data-v="1">I’m new to Spanish: start Day 1</button><div class="row"><button class="ghostw wide" data-a="begin" data-v="8">I know the basics: start Day 8</button></div></div></section>
 <section class="wrap"><div class="card mt"><h3>Check the voice</h3><p>Audio comes from your device’s built-in Spanish voices, so lessons work without internet.</p>${spkBtns('¡Hola! Vamos a aprender español juntos.')}${TTS&&!VO.length?'<p class="note mt">No Spanish voice detected yet. If the test is silent, add a Spanish voice in your device’s text-to-speech settings.</p>':''}</div>
 <div class="card"><h3>Continuing from another device?</h3><p class="note">Best: paste the backup code from Settings on your other device. It brings over your exact day, scores and review schedule.</p><label for="im0">Backup code</label><textarea id="im0" rows="3"></textarea><div class="row"><button class="pri" data-a="import" data-v="im0">Restore progress</button></div><p class="note mt">No code with you? Pick the day you’re on. Earlier days count as done elsewhere and their phrases go into your review deck.</p><label for="sd">Start on</label><select id="sd">${dayOpts(1)}</select><div class="row"><button data-a="beginsel">Start on this day</button></div></div></section>`}
 
@@ -1544,10 +1577,10 @@ function todayV(n){if(n>60)return allDoneV();
  const p=PLAN[n-1],r=rec(n),bl=blocksFor(n),c=C[n],cur=curDay(),T=S.set.target,m=mins(n),nd=bl.filter(b=>r.b[b.id]).length,next=bl.find(b=>!r.b[b.id]),isCur=n===cur;
  const wkLabel=p.w<9?`Week ${p.w} · ${WEEKS[p.w]}`:WEEKS[9];
  const line=r.done?'¡Muy bien!':!isCur?'¡Hola!':!nd?'¡Vamos!':next?'¡Sigue así!':'¡Casi!';
- let h=`<section class="hero">${DOTS}<div class="wrap"><div class="stats"><span class="chipx" title="Day streak">${I.flame}${streak()}</span><span class="chipx">${I.bolt}${S.xp|0} XP</span><span class="chipx">${Object.keys(S.cards).length} phrases</span></div>
+ let h=`<section class="hero">${SCENE}<div class="wrap"><div class="top"><div class="brand">${logoSvg(42)}Habla</div><div class="stats"><span class="chipx" title="Day streak">${I.flame}${streak()}</span><span class="chipx">${I.bolt}${S.xp|0} XP</span></div></div>
  <div class="hgrid"><div><div class="kick">${wkLabel} · Day ${n} of 60</div><h1>${esc(dayTitle(n))}</h1>${c?`<div class="chips">${c.pattern.split('·').map(x=>`<span class="chip">${esc(x.trim())}</span>`).join('')}</div>`:''}</div><div class="mas"><div class="say">${line}</div>${bubi(r.done?'cheer':'happy',88)}</div></div>
  <div class="tbar"><i id="tfill" style="width:${Math.min(100,m/T*100).toFixed(1)}%"></i></div><div class="tlab"><span><span data-time>${m}</span> of ${T} min</span><span>${nd} of ${bl.length} goals</span></div>
- ${isCur&&next?`<button class="acc go" data-a="open" data-v="${next.id}">${nd?'Continue':'Start'}: ${esc(next.name)}</button>`:''}
+ ${isCur&&next?`<button class="cta go" data-a="open" data-v="${next.id}">${nd?'Continue':'Start'}: ${esc(next.name)}</button>`:''}
  ${isCur&&!next&&!r.done?`<p class="hnote">Every goal is met. ${Math.max(0,T-m)} more minutes to unlock Day ${n+1}. Keep going with extra practice below.</p>`:''}</div></section><section class="wrap">`;
  if(!isCur)h+=`<div class="banner"><span>${r.done?`You finished this day on ${fmtDate(r.done)}. Everything here is practice now.`:(r.skip||n<S.startDay)?'You moved past this day (done on another device, or skipped). Everything here is practice.':'This day is locked.'}</span><button class="pri sm" data-a="day" data-v="${cur}">Go to Day ${Math.min(cur,60)}</button></div>`;
  if(!storeOK)h+=`<p class="warn">This browser view can’t save progress, so it will be lost when you close it. Copy your backup code from Settings before you leave.</p>`;
@@ -1561,10 +1594,10 @@ function todayV(n){if(n>60)return allDoneV();
 function nodeState(n,cur){const r=S.days[n];return r&&r.done?'ok':n===cur?'cur':(n<S.startDay||(r&&r.skip))?'skip':''}
 function nodeB(n,cur){const st=nodeState(n,cur),p=PLAN[n-1],chk=p.type!=='learn';return `<button class="node ${st} ${chk?'chk':''}" data-a="day" data-v="${n}" ${n>cur?'disabled':''} aria-label="Day ${n}: ${esc(dayTitle(n))}">${st==='ok'?I.check:chk?I.trophy:n}</button>`}
 
-function allDoneV(){return `<section class="hero">${DOTS}<div class="wrap"><div class="hgrid"><div><div class="kick">60 of 60</div><h1>¡Lo lograste! All 60 days done.</h1></div><div class="mas"><div class="say">¡Felicidades!</div>${bubi('cheer',100)}</div></div><p class="lede">${(totalMins()/60).toFixed(0)} hours of practice, ${S.xp|0} XP and ${Object.keys(S.cards).length} phrases in your deck. Keep one conversation a day going and keep reviewing so nothing fades.</p></div></section><section class="wrap"><div class="xp mt"><button data-a="extra" data-v="listen">${I.spk}Listening quiz</button><button data-a="extra" data-v="rp">${I.dialog}Random role-play</button><button data-a="extra" data-v="review">${I.review}Review 20 phrases</button></div></section>`}
+function allDoneV(){return `<section class="hero">${SCENE}<div class="wrap"><div class="hgrid"><div><div class="kick">60 of 60</div><h1>¡Lo lograste! All 60 days done.</h1></div><div class="mas"><div class="say">¡Felicidades!</div>${bubi('cheer',100)}</div></div><p class="lede">${(totalMins()/60).toFixed(0)} hours of practice, ${S.xp|0} XP and ${Object.keys(S.cards).length} phrases in your deck. Keep one conversation a day going and keep reviewing so nothing fades.</p></div></section><section class="wrap"><div class="xp mt"><button data-a="extra" data-v="listen">${I.spk}Listening quiz</button><button data-a="extra" data-v="rp">${I.dialog}Random role-play</button><button data-a="extra" data-v="review">${I.review}Review 20 phrases</button></div></section>`}
 
 function planV(){const cur=curDay(),fd=finishDate();
- let h=`<section class="hero ph">${DOTS}<div class="wrap"><div class="hgrid"><div><div class="kick">Your 60-day path</div><h1>${cur>60?'Path complete':'On pace to finish '+fmtDate(fd)}</h1></div><div class="mas">${bubi('wow',80)}</div></div><div class="stats">${[[Math.min(cur,60)+' / 60','current day'],[streak(),'day streak'],[S.xp|0,'XP'],[(totalMins()/60).toFixed(1),'hours practiced']].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('')}</div></div></section><section class="wrap">`;
+ let h=`<section class="hero ph">${SCENE}<div class="wrap"><div class="hgrid"><div><div class="kick">Your 60-day path</div><h1>${cur>60?'Path complete':'On pace to finish '+fmtDate(fd)}</h1></div><div class="mas">${bubi('wow',80)}</div></div><div class="stats">${[[Math.min(cur,60)+' / 60','current day'],[streak(),'day streak'],[S.xp|0,'XP'],[(totalMins()/60).toFixed(1),'hours practiced']].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('')}</div></div></section><section class="wrap">`;
  let k=0;
  for(let w=1;w<=9;w++){const ds=PLAN.filter(x=>x.w===w);
   h+=`<div class="wkb" style="background:${WKC[w]}"><h3>${w<9?'Week '+w+': ':''}${WEEKS[w]}</h3><span>Days ${ds[0].n}–${ds[ds.length-1].n}</span></div><div class="path">${ds.map(x=>{const st=nodeState(x.n,cur),x0=Math.sin(k++*0.9).toFixed(2);return `<div class="nwrap" style="--x:${x0}">${st==='cur'?'<span class="say">Today</span>':''}${nodeB(x.n,cur)}<span class="nlab">${esc(dayTitle(x.n))}</span></div>`}).join('')}</div>`}
@@ -1732,6 +1765,7 @@ const ACT={
  mic:v=>{const a=A;if(a.lis){try{recog&&recog.stop()}catch(e){}return}a.lis=true;a.heard=null;render();hear(res=>{if(A!==a)return;a.lis=false;onHeard(a,v,res)})},
  chkopen:()=>{A.chk=true;A.heard=null;render();const i=$('#say_in');if(i)i.focus()},
  chk:v=>{const a=A,i=$('#say_in'),val=(i&&i.value||'').trim();if(!val){toast('Say it with your keyboard’s microphone first');return}onHeard(a,v,{alts:[val]})},
+ bypass:v=>{const a=A;hush();sfx('ok');if(a.id==='shadow'){shNext(a,true);return}ACT.g('1')},
  retry:v=>{const a=A;a.heard=null;if(srOK&&!a.chk){ACT.mic(v)}else{render();const i=$('#say_in');if(i)i.focus()}},
  pm:v=>{const a=A,s=sub(a),pm=s.pm||(s.pm=[]);say(SOUNDS[+v][2]);if(!pm.includes(+v))pm.push(+v);save();if(pm.length>=SOUNDS.length)markDone('review');render()},
  shgo:v=>{const a=A;hush();a.i=+v;a.heard=null;render();autoplay()},

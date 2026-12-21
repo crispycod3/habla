@@ -1,5 +1,5 @@
 // Habla offline cache: serves the app instantly from the phone, then quietly updates it in the background.
-const V = 'habla-v2';
+const V = 'habla-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
